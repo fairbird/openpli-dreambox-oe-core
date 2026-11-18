@@ -15,8 +15,7 @@ PV = "188+git"
 PKGV = "${PV}${GITPKGV}"
 
 PACKAGECONFIG ??= ""
-PACKAGECONFIG:append:dreamone = " dreamnextgen"
-PACKAGECONFIG:append:dreamtwo = " dreamnextgen"
+PACKAGECONFIG:append:dms922x = " dreamnextgen"
 PACKAGECONFIG:append:gtmedia-combo = " dreamnextgen"
 PACKAGECONFIG[dreamnextgen] = "--enable-dreamnextgen,--disable-dreamnextgen,alsa-lib"
 
