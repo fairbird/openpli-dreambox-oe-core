@@ -1,6 +1,5 @@
-require oscam-common.inc
+# OSCam emu, with libdvbcsa (Stream Relay)
+OSCAM_DVBCSA = "1"
 
-SRC_ORIGIN ?= "git://github.com/oscam-mirror/oscam-emu.git;protocol=https;branch=master"
-
-CAMTITLE = "OSCam-Emu ${PV}: Open Source Softcam with Emulator"
-CAMNAME = "oscam-emu"
+include oscam-emu.inc
+include oscam-ipv6.inc

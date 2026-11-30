@@ -91,3 +91,5 @@ pkg_prerm:${PN}:prepend () {
 		ln -s "softcam.None" "${CAMLINK}"
 	fi
 }
+
+INSANE_SKIP:${PN} += "installed-vs-shipped  already-stripped build-deps"

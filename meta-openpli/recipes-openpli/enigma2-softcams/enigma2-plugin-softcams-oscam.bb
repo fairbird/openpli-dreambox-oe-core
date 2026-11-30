@@ -1,8 +1,5 @@
-require oscam-common.inc
+# OSCam, with libdvbcsa (Stream Relay)
+OSCAM_DVBCSA = "1"
 
-SRC_ORIGIN ?= "git://git.streamboard.tv/common/oscam.git;protocol=https;branch=master"
-
-CAMTITLE = "OSCam ${PV}: Open Source Softcam"
-CAMNAME = "oscam"
-
-RDEPENDS:${PN} += "enigma2-plugin-softcams-oscam-whitelist enigma2-plugin-extensions-oscamstatus"
+include oscam.inc
+include oscam-ipv6.inc

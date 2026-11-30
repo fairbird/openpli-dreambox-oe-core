@@ -1,73 +1,72 @@
-require conf/license/openpli-gplv2.inc
+# Stuff applying to all oscams on image
+#
+# OSCAM_DVBCSA = "1" : build with libdvbcsa (Stream Relay enabled)
+# OSCAM_DVBCSA = "0" : build without libdvbcsa (Stream Relay disabled)
+# OSCAM_CONFDIR      : sample config dir in enigma2-plugin-softcams-oscam/
+#                      (defaults to CAMNAME, so variants can share one)
+
+OSCAM_DVBCSA ??= "1"
+OSCAM_CONFDIR ??= "${CAMNAME}"
+
 require softcam.inc
-inherit gitpkgv cmake
+inherit cmake
 
-DESCRIPTION = "${CAMTITLE}"
-LICENSE = "GPL-3.0-only"
-LIC_FILES_CHKSUM = "file://COPYING;md5=d32239bcb673463ab874e80d47fae504"
-
-PV = "git"
-PKGV = "${GITPKGVTAG}"
-
-SRC_URI := "${SRC_ORIGIN} "
-
-DEPENDS = "libusb openssl libdvbcsa openssl-native upx-native pcsc-lite"
-RDEPENDS:${PN} += "enigma2-plugin-extensions-oscamstatus libdvbcsa libusb1 pcsc-lite pcsc-tools"
-
-LDFLAGS:prepend = "-ldvbcsa "
-
-S = "${UNPACKDIR}/${BP}"
-B = "${S}"
+FILESEXTRAPATHS:prepend := "${THISDIR}/enigma2-plugin-softcams-oscam:"
 
 CAMSTART = "/usr/bin/${CAMNAME} --wait 60 --config-dir /etc/tuxbox/config/${CAMNAME} --daemon --pidfile /tmp/${CAMNAME}.pid --restart 2"
 CAMSTOP = "kill \`cat /tmp/${CAMNAME}.pid\` 2> /dev/null"
 
 SRC_URI += " \
-	file://oscam.conf \
-	file://oscam.server \
-	file://oscam.srvid \
-	file://oscam.user \
-	file://oscam.dvbapi \
-	file://oscam.provid"
+            file://OSCAM-LICENSE \
+            file://${OSCAM_CONFDIR}/ \
+"
 
-CONFFILES = "${sysconfdir}/tuxbox/config/${CAMNAME}/oscam.conf ${sysconfdir}/tuxbox/config/${CAMNAME}/oscam.server ${sysconfdir}/tuxbox/config/${CAMNAME}/oscam.srvid ${sysconfdir}/tuxbox/config/${CAMNAME}/oscam.user ${sysconfdir}/tuxbox/config/${CAMNAME}/oscam.dvbapi ${sysconfdir}/tuxbox/config/${CAMNAME}/oscam.provid"
+LICENSE = "GPL-3.0-only"
+LIC_FILES_CHKSUM = "file://${UNPACKDIR}/OSCAM-LICENSE;md5=d32239bcb673463ab874e80d47fae504"
 
 FILES:${PN} = "${bindir}/${CAMNAME} ${sysconfdir}/tuxbox/config/${CAMNAME}/* ${sysconfdir}/init.d/softcam.${CAMNAME}"
 
+PACKAGE_ARCH = "${TUNE_PKGARCH}"
+
+DEPENDS += "libusb openssl ${@oe.utils.conditional('OSCAM_DVBCSA', '1', 'libdvbcsa', '', d)}"
+RDEPENDS:${PN} += "libusb1 ${@oe.utils.conditional('OSCAM_DVBCSA', '1', 'libdvbcsa', '', d)} enigma2-plugin-extensions-oscamstatus"
+
+LDFLAGS:prepend = "${@oe.utils.conditional('OSCAM_DVBCSA', '1', '-ldvbcsa ', '', d)}"
+
 EXTRA_OECMAKE += "\
-	-DOSCAM_SYSTEM_NAME=Tuxbox \
 	-DWEBIF=1 \
+	-DWEBIF_LIVELOG=1 \
+	-DWEBIF_JQUERY=1 \
+	-DTOUCH=1 \
+	-DLCDSUPPORT=1 \
+	-DLEDSUPPORT=1 \
+	-DWITH_SSL=1 \
 	-DWITH_STAPI=0 \
 	-DHAVE_LIBUSB=1 \
 	-DSTATIC_LIBUSB=0 \
-	-DWITH_SSL=1 \
-	-DIPV6SUPPORT=1 \
-	-DCLOCKFIX=0 \
-	-DHAVE_PCSC=1 \
-	-DCARDREADER_SMARGO=1 \
-	-DCARDREADER_PCSC=1 \
-	-DCW_CYCLE_CHECK=1 \
-	-DCS_CACHEEX=1 \
 	-DMODULE_CONSTCW=1 \
-	-DLCDSUPPORT=1 \
-	-DMODULE_SCAM=1 \
-	-DMODULE_STREAMRELAY=1 \
-	-DHAVE_LIBDVBCSA=1 \
-	${@bb.utils.contains_any("TUNE_FEATURES", "neon simd", "-DWITH_ARM_NEON=1", "", d)} \
+	-DMODULE_STREAMRELAY=${OSCAM_DVBCSA} \
+	${@oe.utils.conditional('OSCAM_DVBCSA', '1', '-DHAVE_LIBDVBCSA=1', '', d)} \
 	-DWITH_EXTENDED_CW=1 \
-	-DWITH_SIGNING=1 \
-	-DUSE_COMPRESS=1 \
-	-DCOMP_LEVEL="--best" \
-	"
+	${@bb.utils.contains_any("TUNE_FEATURES", "neon simd", "-DWITH_ARM_NEON=1", "", d)} \
+"
 
 do_configure:prepend () {
+	perl -i -pe 's:DEFAULT_HTTP_PORT[ \t]*?8888:DEFAULT_HTTP_PORT 83:g' ${S}/oscam-config-global.c
 	rm -rf ${S}/certs
 	${S}/config.sh --create-cert ecdsa prime256v1 ca "OpenPLi OSCam Distribution"
 }
 
-do_install() {
-	install -d ${D}${sysconfdir}/tuxbox/config/${CAMNAME}
-	install -m 0644 ${UNPACKDIR}/oscam.* ${D}${sysconfdir}/tuxbox/config/${CAMNAME}/
+do_install:prepend () {
+	if [ -f "${B}/init.${CAMNAME}" ]; then
+		install -m 0755 "${B}/init.${CAMNAME}" "${S}/init.${CAMNAME}"
+	fi
+}
+
+do_install () {
 	install -d ${D}${bindir}
-	install -m 0755 ${B}/oscam-upx ${D}${bindir}/${CAMNAME}
+	install -m 0755 ${B}/oscam ${D}${bindir}/${CAMNAME}
+	install -d ${D}${sysconfdir}/tuxbox/config/${CAMNAME}
+	[[ -e ${UNPACKDIR}/${OSCAM_CONFDIR} ]] && install -m 0644 ${UNPACKDIR}/${OSCAM_CONFDIR}/* ${D}${sysconfdir}/tuxbox/config/${CAMNAME} 2>/dev/null || true
+	[[ -e ${D}${sysconfdir}/tuxbox/config/${CAMNAME}/Sample.configs ]] && rm ${D}${sysconfdir}/tuxbox/config/${CAMNAME}/Sample.configs 2>/dev/null || true
 }
