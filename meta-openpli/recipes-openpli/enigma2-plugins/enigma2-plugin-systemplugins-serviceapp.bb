@@ -12,10 +12,10 @@ SRCREV = "${AUTOREV}"
 SRC_URI = "git://github.com/oe-mirrors/serviceapp.git;branch=openATV;protocol=https"
 inherit autotools gitpkgv python3native pkgconfig gettext python3targetconfig python3-compileall
 
-PV = "0.5+git"
-PKGV = "0.5+git${GITPKGV}"
+PV = "0.6+git"
+PKGV = "${PV}${GITPKGV}"
 
-PR = "r1"
+PR = "r7"
 
 EXTRA_OECONF = "\
 	BUILD_SYS=${BUILD_SYS} \
