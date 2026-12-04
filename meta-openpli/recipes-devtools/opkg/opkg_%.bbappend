@@ -22,4 +22,4 @@ do_install:prepend() {
 
 SRC_URI:append:class-native = " file://0010-opkg-keep-solver-job-name-stable.patch"
 
-PR = "r12"
+PR = "r14"
