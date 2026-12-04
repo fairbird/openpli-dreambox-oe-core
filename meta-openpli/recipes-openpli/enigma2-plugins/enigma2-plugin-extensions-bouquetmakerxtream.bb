@@ -12,7 +12,10 @@ inherit gitpkgv allarch
 
 RDEPENDS:${PN} = "python3 python3-requests python3-pillow"
 
-SRC_URI = "git://github.com/kiddac/Bouquet_Maker_Xtream.git;protocol=https;branch=master"
+SRC_URI = "git://github.com/kiddac/Bouquet_Maker_Xtream.git;protocol=https;branch=master \
+		file://0001-fix-m3u-category-loading.patch \
+		file://0002-fix-external-playlist-name.patch"
+
 FILES:${PN} = " ${libdir}/enigma2/python/Plugins/Extensions/BouquetMakerXtream \
                 ${libdir}/enigma2/python/Components/Renderer"
 
