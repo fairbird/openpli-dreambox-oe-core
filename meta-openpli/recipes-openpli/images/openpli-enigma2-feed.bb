@@ -227,6 +227,7 @@ ENIGMA2_OPTIONAL = " \
 	enigma2-plugin-skins-pd1loi-hd-night \
 	enigma2-plugin-skins-pli-hd \
 	enigma2-plugin-skins-pli-hd-fullnight \
+	enigma2-plugin-skins-plifullnightwqhd-stein17-mod \
 	enigma2-plugin-skins-simple-gray \
 	enigma2-plugin-skins-ax-blue-fhd \
 	enigma2-plugin-skins-blueaccents-fhd \
