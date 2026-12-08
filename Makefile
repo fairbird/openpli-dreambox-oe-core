@@ -33,8 +33,9 @@ NR_CPU := $(shell [ -f /proc/cpuinfo ] && grep -c '^processor\s*:' /proc/cpuinfo
 BB_NUMBER_THREADS ?= $(NR_CPU)
 PARALLEL_MAKE ?= -j $(NR_CPU)
 
-MACHINEBUILD := $(MACHINE)
-export MACHINEBUILD
+MACHINE ?= $(shell sed -n 's/^[[:space:]]*MACHINE[[:space:]]*=[[:space:]]*"\([^"]*\)".*/\1/p' $(CURDIR)/site.conf | tail -1)
+MACHINEBUILD ?= $(shell sed -n 's/^[[:space:]]*MACHINEBUILD[[:space:]]*=[[:space:]]*"\([^"]*\)".*/\1/p' $(CURDIR)/site.conf | tail -1)
+export MACHINE MACHINEBUILD
 
 METADIR = $(CURDIR)/meta-dreambox
 
@@ -113,11 +114,11 @@ initialize: init
 init: $(BBLAYERS) $(CONFFILES)
 
 image: init
-	@echo 'Building image for $(MACHINE)'
+	@echo 'Building image for $(MACHINEBUILD)'
 	@. $(TOPDIR)/env.source && cd $(TOPDIR) && bitbake openpli-enigma2-image
 
 feed: init
-	@echo 'Building feed for $(MACHINE)'
+	@echo 'Building feed for $(MACHINEBUILD)'
 	@. $(TOPDIR)/env.source && cd $(TOPDIR) && bitbake openpli-enigma2-feed
 
 update:
