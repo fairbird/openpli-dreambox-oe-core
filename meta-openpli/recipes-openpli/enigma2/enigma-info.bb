@@ -116,7 +116,7 @@ do_install() {
     printf "mediaservice='${MEDIASERVICE}'\n" >> ${D}${INFOFILE}
     printf "middleflash=${HAVE_MIDDLEFLASH}\n" >> ${D}${INFOFILE}
     printf "mkubifs='${MKUBIFS_ARGS}'\n" >> ${D}${INFOFILE}
-    printf "model='${MACHINE}'\n" >> ${D}${INFOFILE}
+    printf "model='${MACHINEBUILD}'\n" >> ${D}${INFOFILE}
     printf "mtdbootfs='${MTD_BOOTFS}'\n" >> ${D}${INFOFILE}
     printf "mtdkernel='${MTD_KERNEL}'\n" >> ${D}${INFOFILE}
     printf "mtdrootfs='${MTD_ROOTFS}'\n" >> ${D}${INFOFILE}
