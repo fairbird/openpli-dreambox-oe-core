@@ -56,6 +56,7 @@ RDEPENDS:${PN} = " \
 RRECOMMENDS:${PN} = " \
 	enigma2-plugin-skins-pli-hd \
 	glibc-gconv-utf-16 \
+	glibc-gconv-utf-32 \
 	${GST_BASE_RDEPS} \
 	${GST_GOOD_RDEPS} \
 	${GST_BAD_RDEPS} \
