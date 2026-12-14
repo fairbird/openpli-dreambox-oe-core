@@ -1,0 +1,318 @@
+From: ChatGPT
+Subject: [DMXCSA] Add Runtime NEON and uint32 Backend Selection
+
+Targets oe-alliance-kernels/dmxcsa-modules master and its pinned libdvbcsa submodule.
+
+--- a/Makefile
++++ b/Makefile
+@@ -20,7 +20,13 @@
+-ifeq ($(DMXCSA_SIMD),)
+-  ifeq ($(CONFIG_KERNEL_MODE_NEON),y)
+-    DMXCSA_SIMD := neon
+-  else
+-    DMXCSA_SIMD := uint32
++# ARM builds carry both implementations. The running kernel, not the kernel
++# tree used to build this module, selects the backend.
++ifneq ($(filter arm arm64,$(ARCH)),)
++  DMXCSA_DUAL_SIMD := y
++else
++  ifeq ($(DMXCSA_SIMD),)
++    ifeq ($(CONFIG_KERNEL_MODE_NEON),y)
++      DMXCSA_SIMD := neon
++    else
++      DMXCSA_SIMD := uint32
++    endif
+   endif
+ endif
+--- a/Makefile
++++ b/Makefile
+@@ -112,6 +112,13 @@
++ifeq ($(DMXCSA_DUAL_SIMD),y)
++dmxcsa-objs := main.o engine.o line.o csa_backend.o csa_backend_neon.o \
++	csa_backend_uint32.o csa_neon.o \
++	libdvbcsa/src/dvbcsa_block.o \
++	libdvbcsa/src/dvbcsa_key.o
++else
+ dmxcsa-objs := main.o engine.o line.o csa_kernel.o csa_neon.o \
+ 	libdvbcsa/src/dvbcsa_block.o \
+ 	libdvbcsa/src/dvbcsa_key.o \
+ 	libdvbcsa/src/dvbcsa_bs_key.o \
+ 	libdvbcsa/src/dvbcsa_bs_transpose_block.o \
+ 	libdvbcsa/src/$(TRANSPOSE_STREAM)
++endif
+--- a/Makefile
++++ b/Makefile
+@@ -200,4 +200,8 @@
+-NEON_OBJS := csa_kernel.o \
++ifeq ($(DMXCSA_DUAL_SIMD),y)
++  NEON_OBJS := csa_backend_neon.o
++else
++  NEON_OBJS := csa_kernel.o \
+ 	libdvbcsa/src/dvbcsa_bs_key.o \
+ 	libdvbcsa/src/dvbcsa_bs_transpose_block.o \
+ 	libdvbcsa/src/dvbcsa_bs_transpose_stream.o
++endif
+--- a/Makefile
++++ b/Makefile
+@@ -214,2 +214,10 @@
+-ifeq ($(DMXCSA_SIMD),neon)
++ifeq ($(DMXCSA_DUAL_SIMD),y)
++  ccflags-y += -DDMXCSA_DUAL_SIMD
++  CFLAGS_csa_backend_neon.o += -DDVBCSA_USE_NEON
++  $(foreach o,$(NEON_OBJS),$(foreach v,$(neon-var),$(eval CFLAGS_REMOVE_$(v) += -mgeneral-regs-only)))
++  ifeq ($(ARCH),arm)
++    $(foreach o,$(NEON_OBJS),$(foreach v,$(neon-var),$(eval CFLAGS_$(v) += -mfpu=neon -mfloat-abi=softfp)))
++  endif
++  $(foreach o,$(NEON_OBJS),$(foreach v,$(neon-var),$(eval CFLAGS_$(v) += $(CC_FLAGS_FPU))))
++else ifeq ($(DMXCSA_SIMD),neon)
+   ccflags-y += -DDVBCSA_USE_NEON
+--- a/dmxcsa.h
++++ b/dmxcsa.h
+@@ -112,3 +112,6 @@
+ #include "dvbcsa/dvbcsa.h"
+ 
++struct dvbcsa_bs_key_s;
++struct dvbcsa_bs_pkt_buf;
++
+ #define TS_LEN		188
+--- a/dmxcsa.h
++++ b/dmxcsa.h
+@@ -216,7 +216,11 @@
+ /* csa_kernel.c */
++struct dvbcsa_bs_key_s *dvbcsa_bs_key_alloc(void);
++void dvbcsa_bs_key_free(struct dvbcsa_bs_key_s *key);
+ void dmxcsa_decrypt(const struct dvbcsa_bs_key_s *, const struct dvbcsa_bs_batch_s *,
+ 		    unsigned int, struct dvbcsa_bs_pkt_buf *);
+ void dmxcsa_key_set_ecm(unsigned char ecm, const unsigned char *cw,
+ 			struct dvbcsa_bs_key_s *key);
++struct dvbcsa_bs_pkt_buf *dmxcsa_buf_alloc(void);
++void dmxcsa_buf_free(struct dvbcsa_bs_pkt_buf *pkt);
+ const char *dmxcsa_bitslice(void);
+ unsigned int dvbcsa_bs_batch_size(void);
+--- a/csa_kernel.c
++++ b/csa_kernel.c
+@@ -163,2 +163,2 @@
+-#if defined(__arm__)
++#if defined(__arm__) || defined(DMXCSA_DUAL_SIMD)
+ void dmxcsa_neon_begin(void);
+--- a/csa_neon.c
++++ b/csa_neon.c
+@@ -8,2 +8,34 @@
++#ifdef DMXCSA_DUAL_SIMD
++#include <linux/module.h>
++
++typedef void (*dmxcsa_neon_fn)(void);
++
++static dmxcsa_neon_fn kernel_neon_begin_fn;
++static dmxcsa_neon_fn kernel_neon_end_fn;
++
++/* Resolve these only when the running kernel exports kernel-mode NEON. */
++bool dmxcsa_neon_available(void)
++{
++	kernel_neon_begin_fn = (dmxcsa_neon_fn)__symbol_get("kernel_neon_begin");
++	kernel_neon_end_fn = (dmxcsa_neon_fn)__symbol_get("kernel_neon_end");
++
++	if (!kernel_neon_begin_fn || !kernel_neon_end_fn) {
++		kernel_neon_begin_fn = NULL;
++		kernel_neon_end_fn = NULL;
++		return false;
++	}
++	return true;
++}
++
++void dmxcsa_neon_begin(void)
++{
++	kernel_neon_begin_fn();
++}
++
++void dmxcsa_neon_end(void)
++{
++	kernel_neon_end_fn();
++}
++#else
+ #ifdef DVBCSA_USE_NEON
+ #if defined(__arm__)
+@@ -21,2 +53,3 @@
+ #endif
+ #endif
++#endif
+--- /dev/null
++++ b/csa_backend.c
+@@ -0,0 +1,119 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++/* Runtime dispatcher for the ARM NEON and uint32 bitslice implementations. */
++
++#include <linux/kernel.h>
++#include "dmxcsa.h"
++
++struct dmxcsa_backend_ops {
++	struct dvbcsa_bs_key_s *(*key_alloc)(void);
++	void (*key_free)(struct dvbcsa_bs_key_s *);
++	unsigned int (*batch_size)(void);
++	const char *(*bitslice)(void);
++	void (*key_set_ecm)(unsigned char, const unsigned char *, struct dvbcsa_bs_key_s *);
++	struct dvbcsa_bs_pkt_buf *(*buf_alloc)(void);
++	void (*buf_free)(struct dvbcsa_bs_pkt_buf *);
++	void (*decrypt)(const struct dvbcsa_bs_key_s *, const struct dvbcsa_bs_batch_s *,
++			unsigned int, struct dvbcsa_bs_pkt_buf *);
++};
++
++#define DMXCSA_DECLARE_BACKEND(_name) \
++extern struct dvbcsa_bs_key_s *_name##_key_alloc(void); \
++extern void _name##_key_free(struct dvbcsa_bs_key_s *); \
++extern unsigned int _name##_batch_size(void); \
++extern const char *_name##_bitslice(void); \
++extern void _name##_key_set_ecm(unsigned char, const unsigned char *, struct dvbcsa_bs_key_s *); \
++extern struct dvbcsa_bs_pkt_buf *_name##_buf_alloc(void); \
++extern void _name##_buf_free(struct dvbcsa_bs_pkt_buf *); \
++extern void _name##_decrypt(const struct dvbcsa_bs_key_s *, const struct dvbcsa_bs_batch_s *, \
++			    unsigned int, struct dvbcsa_bs_pkt_buf *)
++
++DMXCSA_DECLARE_BACKEND(dmxcsa_neon);
++DMXCSA_DECLARE_BACKEND(dmxcsa_uint32);
++
++extern bool dmxcsa_neon_available(void);
++
++static const struct dmxcsa_backend_ops neon_ops = {
++	.key_alloc = dmxcsa_neon_key_alloc,
++	.key_free = dmxcsa_neon_key_free,
++	.batch_size = dmxcsa_neon_batch_size,
++	.bitslice = dmxcsa_neon_bitslice,
++	.key_set_ecm = dmxcsa_neon_key_set_ecm,
++	.buf_alloc = dmxcsa_neon_buf_alloc,
++	.buf_free = dmxcsa_neon_buf_free,
++	.decrypt = dmxcsa_neon_decrypt,
++};
++
++static const struct dmxcsa_backend_ops uint32_ops = {
++	.key_alloc = dmxcsa_uint32_key_alloc,
++	.key_free = dmxcsa_uint32_key_free,
++	.batch_size = dmxcsa_uint32_batch_size,
++	.bitslice = dmxcsa_uint32_bitslice,
++	.key_set_ecm = dmxcsa_uint32_key_set_ecm,
++	.buf_alloc = dmxcsa_uint32_buf_alloc,
++	.buf_free = dmxcsa_uint32_buf_free,
++	.decrypt = dmxcsa_uint32_decrypt,
++};
++
++static const struct dmxcsa_backend_ops *active = &uint32_ops;
++static bool backend_ready;
++
++static void dmxcsa_backend_select(void)
++{
++	if (backend_ready)
++		return;
++	active = dmxcsa_neon_available() ? &neon_ops : &uint32_ops;
++	backend_ready = true;
++	pr_info("dmxcsa: runtime SIMD backend %s, batch size %u\n",
++		active->bitslice(), active->batch_size());
++}
++
++struct dvbcsa_bs_key_s *dvbcsa_bs_key_alloc(void)
++{
++	dmxcsa_backend_select();
++	return active->key_alloc();
++}
++
++void dvbcsa_bs_key_free(struct dvbcsa_bs_key_s *key)
++{
++	dmxcsa_backend_select();
++	active->key_free(key);
++}
++
++unsigned int dvbcsa_bs_batch_size(void)
++{
++	dmxcsa_backend_select();
++	return active->batch_size();
++}
++
++const char *dmxcsa_bitslice(void)
++{
++	dmxcsa_backend_select();
++	return active->bitslice();
++}
++
++void dmxcsa_key_set_ecm(unsigned char ecm, const unsigned char *cw,
++			struct dvbcsa_bs_key_s *key)
++{
++	dmxcsa_backend_select();
++	active->key_set_ecm(ecm, cw, key);
++}
++
++struct dvbcsa_bs_pkt_buf *dmxcsa_buf_alloc(void)
++{
++	dmxcsa_backend_select();
++	return active->buf_alloc();
++}
++
++void dmxcsa_buf_free(struct dvbcsa_bs_pkt_buf *pkt)
++{
++	dmxcsa_backend_select();
++	active->buf_free(pkt);
++}
++
++void dmxcsa_decrypt(const struct dvbcsa_bs_key_s *key,
++		    const struct dvbcsa_bs_batch_s *pcks,
++		    unsigned int maxlen, struct dvbcsa_bs_pkt_buf *pbuf)
++{
++	dmxcsa_backend_select();
++	active->decrypt(key, pcks, maxlen, pbuf);
++}
+--- /dev/null
++++ b/csa_backend_neon.c
+@@ -0,0 +1,26 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++/* NEON backend with private libdvbcsa symbols. */
++
++#define DVBCSA_USE_NEON 1
++
++#define dvbcsa_bs_key_set dmxcsa_neon_bs_key_set
++#define dvbcsa_bs_key_set_ecm dmxcsa_neon_bs_key_set_ecm
++#define dvbcsa_bs_block_transpose_in dmxcsa_neon_block_transpose_in
++#define dvbcsa_bs_block_transpose_out_and_xor dmxcsa_neon_block_transpose_out_and_xor
++#define dvbcsa_bs_stream_transpose_in dmxcsa_neon_stream_transpose_in
++#define dvbcsa_bs_stream_transpose_out dmxcsa_neon_stream_transpose_out
++
++#define dvbcsa_bs_key_alloc dmxcsa_neon_key_alloc
++#define dvbcsa_bs_key_free dmxcsa_neon_key_free
++#define dvbcsa_bs_batch_size dmxcsa_neon_batch_size
++#define dmxcsa_bitslice dmxcsa_neon_bitslice
++#define dmxcsa_key_set_ecm dmxcsa_neon_key_set_ecm
++#define dmxcsa_buf_alloc dmxcsa_neon_buf_alloc
++#define dmxcsa_buf_free dmxcsa_neon_buf_free
++#define dmxcsa_decrypt dmxcsa_neon_decrypt
++#define dmxcsa_encrypt dmxcsa_neon_encrypt
++
++#include "libdvbcsa/src/dvbcsa_bs_key.c"
++#include "libdvbcsa/src/dvbcsa_bs_transpose_block.c"
++#include "libdvbcsa/src/dvbcsa_bs_transpose_stream.c"
++#include "csa_kernel.c"
+--- /dev/null
++++ b/csa_backend_uint32.c
+@@ -0,0 +1,26 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++/* uint32 backend with private libdvbcsa symbols. */
++
++#define DVBCSA_USE_UINT32 1
++
++#define dvbcsa_bs_key_set dmxcsa_uint32_bs_key_set
++#define dvbcsa_bs_key_set_ecm dmxcsa_uint32_bs_key_set_ecm
++#define dvbcsa_bs_block_transpose_in dmxcsa_uint32_block_transpose_in
++#define dvbcsa_bs_block_transpose_out_and_xor dmxcsa_uint32_block_transpose_out_and_xor
++#define dvbcsa_bs_stream_transpose_in dmxcsa_uint32_stream_transpose_in
++#define dvbcsa_bs_stream_transpose_out dmxcsa_uint32_stream_transpose_out
++
++#define dvbcsa_bs_key_alloc dmxcsa_uint32_key_alloc
++#define dvbcsa_bs_key_free dmxcsa_uint32_key_free
++#define dvbcsa_bs_batch_size dmxcsa_uint32_batch_size
++#define dmxcsa_bitslice dmxcsa_uint32_bitslice
++#define dmxcsa_key_set_ecm dmxcsa_uint32_key_set_ecm
++#define dmxcsa_buf_alloc dmxcsa_uint32_buf_alloc
++#define dmxcsa_buf_free dmxcsa_uint32_buf_free
++#define dmxcsa_decrypt dmxcsa_uint32_decrypt
++#define dmxcsa_encrypt dmxcsa_uint32_encrypt
++
++#include "libdvbcsa/src/dvbcsa_bs_key.c"
++#include "libdvbcsa/src/dvbcsa_bs_transpose_block.c"
++#include "libdvbcsa/src/dvbcsa_bs_transpose_stream32.c"
++#include "csa_kernel.c"
