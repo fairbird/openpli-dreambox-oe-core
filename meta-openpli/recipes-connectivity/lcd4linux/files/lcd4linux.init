@@ -4,7 +4,7 @@
 #
 PLUGINDIR="/usr/lib/enigma2/python/Plugins/Extensions/LCD4linux"
 DAEMON=/usr/bin/lcd4linux
-NICELEVEL=False
+NICELEVEL="0"
 
 
 daemon_start() {

@@ -1,4 +1,4 @@
-PACKAGE_NO_LOCALE = True
+PACKAGE_NO_LOCALE = "1"
 
 do_configure:prepend() {
     find "${UNPACKDIR}" -type f -name 'stdlib.in.h' -exec sed -i \

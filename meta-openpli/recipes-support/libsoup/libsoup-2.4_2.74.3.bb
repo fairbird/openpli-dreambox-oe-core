@@ -7,7 +7,7 @@ SECTION = "x11/gnome/libs"
 LICENSE = "LGPL-2.0-only"
 LIC_FILES_CHKSUM = "file://COPYING;md5=5f30f0716dfdd0d91eb439ebec522ec2"
 
-PACKAGE_NO_LOCALE = True
+PACKAGE_NO_LOCALE = "1"
 
 DEPENDS = "glib-2.0 glib-2.0-native libxml2 sqlite3 libpsl"
 

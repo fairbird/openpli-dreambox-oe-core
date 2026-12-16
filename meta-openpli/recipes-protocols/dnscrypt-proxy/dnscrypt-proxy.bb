@@ -19,7 +19,7 @@ inherit gittag go-mod update-rc.d upx-compress
 
 UPX_ARGS += "--lzma"
 
-export CGO_ENABLED = False
+export CGO_ENABLED = "0"
 
 INITSCRIPT_NAME = "dnscrypt-proxy"
 INITSCRIPT_PARAMS = "defaults 20"

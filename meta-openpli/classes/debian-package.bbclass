@@ -11,7 +11,7 @@ SRC_URI = "${DEBIAN_SRC_URI}"
 DEBIAN_UNPACK_DIR ?= "${UNPACKDIR}/${BP}"
 S = "${DEBIAN_UNPACK_DIR}"
 DPV ?= "${PV}"
-DEBIAN_USE_SNAPSHOT ?= False
+DEBIAN_USE_SNAPSHOT ?= "0"
 DEBIAN_SDO_URL ?= "http://snapshot.debian.org"
 
 ###############################################################################

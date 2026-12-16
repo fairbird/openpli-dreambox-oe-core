@@ -2,7 +2,7 @@ FILESEXTRAPATHS:prepend := "${THISDIR}/${PN}:"
 
 PR .= ".4"
 
-PACKAGE_NO_LOCALE = True
+PACKAGE_NO_LOCALE = "1"
 
 # These receivers need tighter reclaim limits without discarding warm caches
 # before every Enigma2 start. Machines can override either value if required.

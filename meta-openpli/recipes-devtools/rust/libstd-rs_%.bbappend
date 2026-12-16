@@ -1,5 +1,5 @@
 do_compile:prepend() {
-    export RUSTC_BOOTSTRAP=True
+    export RUSTC_BOOTSTRAP="1"
 
     TARGET_JSON="${WORKDIR}/rust-targets/${RUST_TARGET_SYS}.json"
 

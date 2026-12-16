@@ -1,6 +1,6 @@
 FILESEXTRAPATHS:prepend := "${THISDIR}/${PN}:"
 
-PACKAGE_NO_LOCALE = True
+PACKAGE_NO_LOCALE = "1"
 
 SRC_URI:append = " file://0001-revert-use-new-gst-adapter-get-buffer.patch \
 		file://0001-input-selector-release-active-sinkpad-lock-across-p.patch \
