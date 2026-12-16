@@ -4,6 +4,10 @@ SRC_URI += "file://use-legacy-path-for-pycs.patch"
 
 SRC_URI:remove = "file://CVE-2026-11940.patch file://CVE-2026-11972.patch file://CVE-2026-4360.patch"
 
+PV = "3.15.3"
+
+SRC_URI[sha256sum] = "56662f9aa410e0477977b21dcda5f81884e5e0083c915e7259d2f4ccde4fb1a8"
+
 PACKAGECONFIG = "readline gdbm ${@bb.utils.filter('DISTRO_FEATURES', 'lto', d)}"
 
 inherit python3-dir
