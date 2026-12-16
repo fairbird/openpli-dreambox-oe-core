@@ -92,4 +92,4 @@ pkg_prerm:${PN}:prepend () {
 	fi
 }
 
-INSANE_SKIP:${PN} += "installed-vs-shipped  already-stripped build-deps"
+INSANE_SKIP:${PN} += "installed-vs-shipped already-stripped build-deps"
