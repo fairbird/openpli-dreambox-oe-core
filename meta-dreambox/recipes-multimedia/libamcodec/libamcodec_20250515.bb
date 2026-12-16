@@ -12,8 +12,8 @@ S = "${UNPACKDIR}/libamcodec-aarch64-${LIBAMCODEC_REV}"
 PACKAGE_ARCH = "${TUNE_PKGARCH}"
 COMPATIBLE_MACHINE = "^(dreamone|dreamtwo)$"
 
-do_configure[noexec] = "1"
-do_compile[noexec] = "1"
+do_configure[noexec] = True
+do_compile[noexec] = True
 
 do_install() {
     install -d ${D}${includedir}/amcodec
