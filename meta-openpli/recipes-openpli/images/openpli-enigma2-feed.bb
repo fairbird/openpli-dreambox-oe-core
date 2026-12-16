@@ -260,10 +260,12 @@ ENIGMA2_OPTIONAL = " \
 	enigma2-plugin-extensions-foreca \
 	enigma2-plugin-extensions-hetweer \
 	enigma2-plugin-extensions-ppanel \
+	enigma2-plugin-extensions-rakutentvcockpit \
 	enigma2-plugin-extensions-netatmo \
 	enigma2-plugin-extensions-serienrecorder \
 	enigma2-plugin-extensions-oscamstatus \
 	enigma2-plugin-extensions-sdgradio \
+	enigma2-plugin-extensions-samsungtvcockpit \
 	enigma2-plugin-systemplugins-dabusb \
 	enigma2-plugin-extensions-subssupport \
 	enigma2-plugin-extensions-xklass \
