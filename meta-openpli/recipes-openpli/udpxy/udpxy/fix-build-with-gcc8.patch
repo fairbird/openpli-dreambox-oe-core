@@ -1,8 +1,21 @@
+diff --git a/rparse.c b/rparse.c
+index 51b27a4..048360f 100644
+--- a/rparse.c
++++ b/rparse.c
+@@ -175,7 +175,7 @@ parse_udprelay( const char*  opt, size_t optlen,
+ 
+     assert( opt && s_addr && s_addrlen && addr && addrlen && port );
+ 
+-    (void) strncpy( s, opt, MAX_OPTLEN );
++    (void) memcpy( s, opt, MAX_OPTLEN );
+     s[ MAX_OPTLEN - 1 ] = '\0';
+     s_addr[0] = '\0';
+ 
 diff --git a/udpxrec.c b/udpxrec.c
-index c58ceb5..eb186f3 100644
+index 0daeb47..9ef5887 100644
 --- a/udpxrec.c
 +++ b/udpxrec.c
-@@ -557,9 +557,9 @@ int udpxrec_main( int argc, char* const argv[] )
+@@ -605,9 +605,9 @@ int udpxrec_main( int argc, char* const argv[] )
                          }
                          else {
                              if( g_recopt.bg_time < now ) {
@@ -14,7 +27,7 @@ index c58ceb5..eb186f3 100644
                                          Zasctime(localtime( &g_recopt.bg_time )),
                                          sizeof(sel_buf) );
  
-@@ -587,9 +587,9 @@ int udpxrec_main( int argc, char* const argv[] )
+@@ -635,9 +635,9 @@ int udpxrec_main( int argc, char* const argv[] )
                          }
                          else {
                              if( g_recopt.end_time < now ) {
@@ -26,16 +39,3 @@ index c58ceb5..eb186f3 100644
                                          Zasctime(localtime( &g_recopt.end_time )),
                                          sizeof(sel_buf) );
  
-diff --git a/rparse.c b/rparse.c
-index 8cbdda5..a25832d 100644
---- a/rparse.c
-+++ b/rparse.c
-@@ -175,7 +175,7 @@ parse_udprelay( const char*  opt, size_t optlen,
- 
-     assert( opt && s_addr && s_addrlen && addr && addrlen && port );
- 
--    (void) strncpy( s, opt, MAX_OPTLEN );
-+    (void) memcpy( s, opt, MAX_OPTLEN );
-     s[ MAX_OPTLEN - 1 ] = '\0';
- 
-     do {
