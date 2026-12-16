@@ -11,9 +11,9 @@ PV = "git"
 PKGV = "git${GITPKGV}"
 SRC_URI = "git://github.com/fairbird/NCam.git;protocol=https;branch=master"
 
-DEPENDS = "libusb openssl libdvbcsa pcsc-lite"
+DEPENDS = "libusb openssl dmxcsa pcsc-lite"
 RDEPENDS:${PN} += " \
-	libdvbcsa \
+	dmxcsa \
 	libusb1 \
 	pcsc-lite \
 	pcsc-tools \
@@ -62,8 +62,7 @@ EXTRA_OECMAKE += "\
 	-DCW_CYCLE_CHECK=1 \
 	-DCS_CACHEEX=1 \
 	-DMODULE_SCAM=1 \
-	-DMODULE_STREAMRELAY=1 \
-	-DHAVE_LIBDVBCSA=1 \
+	-DMODULE_STREAMRELAY=0 \
 	-DWITH_EXTENDED_CW=1 \
 	"
 
