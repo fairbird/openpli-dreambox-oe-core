@@ -7,6 +7,8 @@ LIC_FILES_CHKSUM = "file://COPYING;md5=7fbc338309ac38fefcd64b04bb903e34"
 
 DEPENDS = "gstreamer1.0 gstreamer1.0-plugins-base libdca"
 
+RPROVIDES:${PN} += "virtual-gstreamer1.0-dvbmediasink"
+
 GSTVERSION = "1.0"
 PR = "r3"
 
