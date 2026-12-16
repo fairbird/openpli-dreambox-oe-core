@@ -5,8 +5,8 @@ LIC_FILES_CHKSUM = "file://LICENSE.md;md5=892f569a555ba9c07a568a7c0c4fa63a"
 
 DEPENDS = "python3-scikit-build-core-native ninja-native"
 
-SRC_URI[md5sum] = "48d24db2ef3e37b9a697a743ffcb7039"
-SRC_URI[sha256sum] = "d84b82c238cba7924f5e0989bbc125816a6aeab1a9f1c151073c803ee567b40d"
+SRC_URI[md5sum] = "cbeba7d9eb3a40b014a55feb4cd0c81f"
+SRC_URI[sha256sum] = "b93940bc63b8af55dc9973a7e2cf3075dcb80da103a95339d270e1211376ada3"
 
 SRC_URI:append = " file://remove-x64-flags.patch"
 
