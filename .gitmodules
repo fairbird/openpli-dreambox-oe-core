@@ -9,4 +9,5 @@
 	url = https://git.openembedded.org/openembedded-core
 [submodule "meta-qt5.15"]
 	path = meta-qt5.15
-	url = https://github.com/oe-mirrors/meta-qt5.15.git
+	url = https://github.com/fairbird/meta-qt5.15.git
+	branch = oea-60
