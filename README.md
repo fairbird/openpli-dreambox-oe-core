@@ -17,13 +17,13 @@ https://github.com/oe-alliance/oe-alliance-core
 
 
 -Submodules bitbake, openembedded-core and meta-openembedded from master branch,<br>
-&nbsp;with git snapshot of October 23, 2026.<br>
+&nbsp;with git snapshot of December 16, 2026.<br>
 -GCC 16.2.0<br>
 -Glibc 2.44<br>
--ffmpeg 9.0.2<br>
--GStreamer 1.28.8<br>
--Python 3.14.9<br>
--OpenSSL 4.1.0<br>
+-ffmpeg 9.0.3<br>
+-GStreamer 1.28.9<br>
+-Python 3.15.3<br>
+-OpenSSL 4.1.1<br>
 -Busybox 1.38.0<br>
 and more.<br>
 <br>
@@ -58,7 +58,7 @@ https://github.com/fairbird/openpli-dreambox-oe-core/issues/116#event-1849943256
 # Dependencies:
 1. Install required packages
 ```
-sudo apt-get install -y autoconf automake bison bzip2 chrpath cmake coreutils cpio curl cvs debianutils default-jre default-jre-headless diffstat flex g++ gawk gcc gcc-12 gcc-multilib g++-multilib gettext git git-lfs gzip help2man info iputils-ping java-common libc6-dev libc6-dev-i386 libcrypt-dev libglib2.0-dev libncurses-dev libperl4-corelibs-perl libproc-processtable-perl libsdl1.2-dev libserf-dev libtool libxml2-utils make ncurses-bin patch perl pkg-config psmisc python3 python3-git python3-jinja2 python3-pexpect python3-pip python3-setuptools quilt socat sshpass subversion tar texi2html texinfo unzip wget xsltproc xterm xz-utils zip zlib1g-dev zstd fakeroot lz4 lib32ncurses-dev genromfs guile-2.2-libs dialog php-cli ccache
+sudo apt-get install -y autoconf automake bison bzip2 chrpath cmake coreutils cpio curl cvs debianutils default-jre default-jre-headless diffstat flex g++ gawk gcc gcc-12 gcc-multilib g++-multilib gettext git git-lfs gzip help2man info iputils-ping java-common libc6-dev libc6-dev-i386 libcrypt-dev libglib2.0-dev libncurses-dev libperl4-corelibs-perl libproc-processtable-perl libsdl1.2-dev libserf-dev libtool libxml2-utils make ncurses-bin patch perl pkg-config psmisc python3 python3-git python3-jinja2 python3-pexpect python3-pip python3-setuptools quilt socat sshpass subversion tar texi2html texinfo unzip wget xsltproc xterm xz-utils zip zlib1g-dev zstd fakeroot lz4 lib32ncurses-dev lib32z1 genromfs guile-2.2-libs dialog php-cli ccache
 ```
 2. Set your shell to `/bin/bash`
 ```
