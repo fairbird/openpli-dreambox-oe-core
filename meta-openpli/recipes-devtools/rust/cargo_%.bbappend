@@ -5,9 +5,9 @@ RUST_PREBUILT_SYS = "${BUILD_ARCH}-unknown-linux-gnu"
 
 python () {
     if bb.data.inherits_class('native', d):
-        d.setVarFlag('do_configure', 'noexec', '1')
-        d.setVarFlag('do_compile', 'noexec', '1')
-        d.setVarFlag('do_cargo_setup_snapshot', 'noexec', '1')
+        d.setVarFlag('do_configure', 'noexec', True)
+        d.setVarFlag('do_compile', 'noexec', True)
+        d.setVarFlag('do_cargo_setup_snapshot', 'noexec', True)
 }
 
 do_install:class-native () {

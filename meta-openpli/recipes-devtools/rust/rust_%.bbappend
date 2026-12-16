@@ -26,8 +26,8 @@ RUST_PREBUILT_SYS = "${BUILD_ARCH}-unknown-linux-gnu"
 # do_configure is a python task upstream, so disable rather than override it.
 python () {
     if bb.data.inherits_class('native', d):
-        d.setVarFlag('do_configure', 'noexec', '1')
-        d.setVarFlag('do_rust_setup_snapshot', 'noexec', '1')
+        d.setVarFlag('do_configure', 'noexec', True)
+        d.setVarFlag('do_rust_setup_snapshot', 'noexec', True)
 }
 
 do_install:class-native () {
