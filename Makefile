@@ -173,7 +173,7 @@ $(TOPDIR)/env.source: $(DEPDIR)/.env.source.$(BITBAKE_ENV_HASH)
 	@echo 'fi' >> $@
 
 OPENPLI_CONF_HASH := $(call hash, \
-	'OPENPLI_CONF_VERSION = "2"' \
+	'OPENPLI_CONF_VERSION = "3"' \
 	'CURDIR = "$(CURDIR)"' \
 	'BB_NUMBER_THREADS = "$(BB_NUMBER_THREADS)"' \
 	'PARALLEL_MAKE = "$(PARALLEL_MAKE)"' \
@@ -185,7 +185,7 @@ OPENPLI_CONF_HASH := $(call hash, \
 $(TOPDIR)/conf/openpli.conf: $(DEPDIR)/.openpli.conf.$(OPENPLI_CONF_HASH)
 	@echo 'Generating $@'
 	@test -d $(@D) || mkdir -p $(@D)
-	@echo 'SSTATE_DIR = "$(SSTATE_DIR)"' >> $@
+	@echo 'SSTATE_DIR = "$(SSTATE_DIR)"' > $@
 	@echo 'TMPDIR = "$(TMPDIR)"' >> $@
 	@echo 'BB_GENERATE_MIRROR_TARBALLS = False' >> $@
 	@echo 'BBINCLUDELOGS = "yes"' >> $@
