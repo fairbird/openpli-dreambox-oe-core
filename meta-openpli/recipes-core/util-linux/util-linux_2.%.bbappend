@@ -20,4 +20,4 @@ do_install:append () {
     fi
 }
 
-PACKAGE_NO_LOCALE = "1"
+PACKAGE_NO_LOCALE = True

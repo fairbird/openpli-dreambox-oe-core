@@ -19,4 +19,4 @@ inherit pkgconfig
 PARALLEL_MAKE = ""
 CFLAGS:append = " -std=gnu17 -Wno-incompatible-pointer-types"
 
-do_configure[noexec] = "1"
+do_configure[noexec] = True

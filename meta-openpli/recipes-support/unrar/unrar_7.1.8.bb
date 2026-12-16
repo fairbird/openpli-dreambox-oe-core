@@ -15,7 +15,7 @@ inherit upx-compress
 S = "${UNPACKDIR}/unrar"
 
 BBCLASSEXTEND = "native"
-NATIVE_INSTALL_WORKS = "1"
+NATIVE_INSTALL_WORKS = True
 
 EXTRA_OEMAKE = "-f makefile DESTDIR=${D}${exec_prefix}"
 

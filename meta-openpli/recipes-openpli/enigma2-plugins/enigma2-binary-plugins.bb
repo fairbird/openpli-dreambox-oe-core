@@ -32,7 +32,7 @@ EXTRA_OECONF = " \
 FILES:${PN} = ""
 # But something makes the packages think they depend on it, so just
 # deliver an empty hulk for them.
-ALLOW_EMPTY:${PN} = "1"
+ALLOW_EMPTY:${PN} = True
 
 FILES:enigma2-plugin-extensions-lcd4linux += "${libdir}/enigma2/python/Components/*"
 

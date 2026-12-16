@@ -15,4 +15,4 @@ RRECOMMENDS:${PN} = " \
 PV = "2.0"
 PR = "r0"
 
-ALLOW_EMPTY:${PN} = "1"
+ALLOW_EMPTY:${PN} = True

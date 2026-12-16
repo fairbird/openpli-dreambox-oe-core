@@ -17,7 +17,7 @@ deltask source_date_epoch
 RCONFLICTS:${PN} = "enigma-kernel-module"
 RREPLACES:${PN} = "enigma-kernel-module"
 
-SSTATE_SKIP_CREATION = "1"
+SSTATE_SKIP_CREATION = True
 
 PACKAGE_ARCH = "${MACHINEBUILD}"
 PV = "${DISTRO_VERSION}"
@@ -37,7 +37,7 @@ INFOFILE = "${libdir}/enigma.info"
 RUST_VER = "${@d.getVar('RUSTVERSION').replace('%', '')}"
 UPX_VER = "${@d.getVar('PREFERRED_VERSION_upx').replace('%', '')}"
 
-do_install[nostamp] = "1"
+do_install[nostamp] = True
 
 do_install() {
     # OE version info

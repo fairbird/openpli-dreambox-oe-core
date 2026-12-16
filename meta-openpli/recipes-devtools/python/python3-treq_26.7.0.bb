@@ -24,4 +24,4 @@ SRC_URI:append = " file://fix-broken-module-import.patch"
 
 include python3-package-split.inc
 
-do_compile[network] = "1"
+do_compile[network] = True

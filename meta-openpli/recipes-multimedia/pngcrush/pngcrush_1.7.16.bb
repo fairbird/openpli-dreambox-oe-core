@@ -23,4 +23,4 @@ do_install () {
 
 BBCLASSEXTEND = "native"
 
-NATIVE_INSTALL_WORKS = "1"
+NATIVE_INSTALL_WORKS = True

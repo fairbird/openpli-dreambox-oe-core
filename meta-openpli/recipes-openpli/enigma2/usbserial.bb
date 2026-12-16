@@ -5,4 +5,4 @@ require conf/license/openpli-gplv2.inc
 
 PV = "1.0"
 
-ALLOW_EMPTY:${PN} = "1"
+ALLOW_EMPTY:${PN} = True

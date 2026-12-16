@@ -87,7 +87,7 @@ PR = "r132"
 
 PV = "22.0+gitr"
 # Piers has fewer commits than the previous master pin; keep upgrades monotonic.
-PE = "1"
+PE = True
 # Keep package upgrades monotonic when the pinned Piers revision advances.
 # gitpkgv expands this to the commit count plus abbreviated source revision.
 PKGV = "22.0+git${GITPKGV}"
@@ -258,7 +258,7 @@ KODI_DISABLE_INTERNAL_LIBRARIES = " \
 "
 
 # Allow downloads during internals build
-do_compile[network] = "1"
+do_compile[network] = True
 
 #RUNTIME:arm ?= "llvm"
 

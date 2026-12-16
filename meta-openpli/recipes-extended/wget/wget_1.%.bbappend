@@ -11,7 +11,7 @@ do_install:append() {
     printf '\nprefer-family = IPv4\n' >> "${D}${sysconfdir}/wgetrc"
 }  
 
-PACKAGE_NO_LOCALE = "1"
+PACKAGE_NO_LOCALE = True
 DEPENDS:remove = "gnutls"
 DEPENDS:append = " openssl"
 EXTRA_OECONF:remove = "--with-ssl=gnutls"

@@ -27,7 +27,7 @@ inherit cmake pkgconfig gettext gitpkgv
 
 # PV ends in +git; use the commit count instead of hash ordering for updates.
 # A stable count requires the complete repository history.
-BB_GIT_SHALLOW = "0"
+BB_GIT_SHALLOW = False
 PKGV = "${PV}${GITPKGV}"
 
 S = "${UNPACKDIR}/pvr.${KODIADDONPLUGIN}"

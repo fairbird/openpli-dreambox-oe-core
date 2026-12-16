@@ -8,7 +8,7 @@ RRECOMMENDS:${PN} = "rt8723ds"
 PV = "1.0"
 PR = "r0"
 
-ALLOW_EMPTY:${PN} = "1"
+ALLOW_EMPTY:${PN} = True
 
-do_populate_sysroot[noexec] = "1"
-do_package_qa[noexec] = "1"
+do_populate_sysroot[noexec] = True
+do_package_qa[noexec] = True

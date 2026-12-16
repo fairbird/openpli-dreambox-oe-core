@@ -1,4 +1,4 @@
-PACKAGE_NO_LOCALE = "1"
+PACKAGE_NO_LOCALE = True
 
 EXTRA_OECONF:append = " --disable-gprofng"
 GPROFNGS = ""

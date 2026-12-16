@@ -1,3 +1,3 @@
-PACKAGE_NO_LOCALE = "1"
+PACKAGE_NO_LOCALE = True
 
 RDEPENDS:${PN}:append = " nghttp2"

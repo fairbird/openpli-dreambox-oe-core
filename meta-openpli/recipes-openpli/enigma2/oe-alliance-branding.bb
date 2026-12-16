@@ -12,7 +12,7 @@ PV = "git"
 PKGV = "git${GITPKGV}"
 PR = "r0"
 
-SSTATE_SKIP_CREATION = "1"
+SSTATE_SKIP_CREATION = True
 
 BRANCH = "master"
 

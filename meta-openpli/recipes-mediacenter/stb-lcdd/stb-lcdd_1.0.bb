@@ -46,18 +46,18 @@ STB_LCD_DEVICE = "auto"
 STB_LCD_DEVICE:vuduo2 = "/dev/dbox/oled0"
 STB_LCD_DEVICE:8100s = "/dev/fb1"
 STB_LCD_DEVICE:et8500 = "/dev/fb1"
-STB_LCD_WIDTH = "0"
-STB_LCD_HEIGHT = "0"
-STB_LCD_BPP = "0"
+STB_LCD_WIDTH = False
+STB_LCD_HEIGHT = False
+STB_LCD_BPP = False
 STB_LCD_COLUMNS = "${@'4' if d.getVar('STB_LCD_MODE') == '7segment' else '0'}"
 
 STB_LCD_SECONDARY_MODE = "none"
 STB_LCD_SECONDARY_FORMAT = "native"
 STB_LCD_SECONDARY_DEVICE = "auto"
-STB_LCD_SECONDARY_WIDTH = "0"
-STB_LCD_SECONDARY_HEIGHT = "0"
-STB_LCD_SECONDARY_BPP = "0"
-STB_LCD_SECONDARY_COLUMNS = "0"
+STB_LCD_SECONDARY_WIDTH = False
+STB_LCD_SECONDARY_HEIGHT = False
+STB_LCD_SECONDARY_BPP = False
+STB_LCD_SECONDARY_COLUMNS = False
 
 do_compile() {
     ${CC} ${CFLAGS} ${CPPFLAGS} `pkg-config --cflags freetype2 harfbuzz libpng` \

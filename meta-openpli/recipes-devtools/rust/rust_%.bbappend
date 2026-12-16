@@ -73,7 +73,7 @@ EOF
 # Stripping them again uses the host binutils, and an older strip has been seen
 # to produce a rustc that segfaults. Target builds use the cross strip and are
 # not affected.
-INHIBIT_SYSROOT_STRIP:class-native = "1"
+INHIBIT_SYSROOT_STRIP:class-native = True
 
 do_install[depends] += "patchelf-native:do_populate_sysroot"
 do_install[vardepsexclude] += "UNINATIVE_LOADER"

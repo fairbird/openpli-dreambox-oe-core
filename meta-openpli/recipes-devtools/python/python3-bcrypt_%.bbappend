@@ -1,7 +1,7 @@
 include python3-package-split.inc
 
 do_compile:prepend:mipsel() {
-    export RUSTC_BOOTSTRAP="1"
+    export RUSTC_BOOTSTRAP=True
 
     TARGET_JSON="${WORKDIR}/rust-targets/${RUST_TARGET_SYS}.json"
 

@@ -1,7 +1,7 @@
 #!/bin/sh 
 export PATH=/sbin:/usr/sbin:/bin:/usr/bin
 
-ALLOW_LAN_ACCESS="0"
+ALLOW_LAN_ACCESS=False
 USERS="/var/etc/firewall.users"
 IPTABLES=`which iptables`
 MODULES="/lib/modules/$(uname -r)/kernel/net/ipv4/netfilter"

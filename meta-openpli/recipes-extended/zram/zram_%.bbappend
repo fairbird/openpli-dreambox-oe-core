@@ -14,7 +14,7 @@ PR .= ".4"
 ZRAM_FACTOR ?= "50"
 ZRAM_FACTOR:vusolo = "25"
 
-INHIBIT_UPDATERCD_BBCLASS = "1"
+INHIBIT_UPDATERCD_BBCLASS = True
 
 do_install:append() {
 	rm -f ${D}${sysconfdir}/init.d/zram

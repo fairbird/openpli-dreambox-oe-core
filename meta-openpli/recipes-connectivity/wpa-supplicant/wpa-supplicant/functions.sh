@@ -282,7 +282,7 @@ init_wpa_supplicant () {
 	if [ -n "$WPA_SUP_OMIT_PIDFILE" ]; then
 		local WPA_PIDFILE_WAIT
 		local MAX_WPA_PIDFILE_WAIT
-		WPA_PIDFILE_WAIT="0"
+		WPA_PIDFILE_WAIT=False
 		MAX_WPA_PIDFILE_WAIT="5"
 		until [ -s "$WPA_SUP_PIDFILE" ]; do
 			if [ "$WPA_PIDFILE_WAIT" -ge "$MAX_WPA_PIDFILE_WAIT" ]; then
@@ -304,7 +304,7 @@ init_wpa_supplicant () {
 
 	local WPA_SOCKET_WAIT
 	local MAX_WPA_SOCKET_WAIT
-	WPA_SOCKET_WAIT="0"
+	WPA_SOCKET_WAIT=False
 	MAX_WPA_SOCKET_WAIT="5"
 	until [ -S "$WPA_CTRL_DIR/$WPA_IFACE" ]; do
 		if [ "$WPA_SOCKET_WAIT" -ge "$MAX_WPA_SOCKET_WAIT" ]; then
@@ -610,7 +610,7 @@ conf_wpa_supplicant () {
 	fi
 
 	if [ "$IF_WPA_DRIVER" = "wired" ]; then
-		IF_WPA_AP_SCAN="0"
+		IF_WPA_AP_SCAN=False
 		wpa_msg verbose "forcing ap_scan=0 (required for wired IEEE8021X auth)"
 	fi
 

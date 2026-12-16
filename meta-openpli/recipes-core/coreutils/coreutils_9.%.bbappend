@@ -10,7 +10,7 @@ ALTERNATIVE:${PN}-truefalse = "true false"
 ALTERNATIVE:${PN}-realpath = "realpath"
 ALTERNATIVE:${PN}-stdbuf = "stdbuf"
 
-PACKAGE_NO_LOCALE = "1"
+PACKAGE_NO_LOCALE = True
 
 do_configure:prepend() {
     find "${UNPACKDIR}" -type f -name 'stdlib.in.h' -exec sed -i \

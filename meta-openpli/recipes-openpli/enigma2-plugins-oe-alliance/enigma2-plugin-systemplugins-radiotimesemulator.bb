@@ -10,7 +10,7 @@ PV = "1.0.0+gitr"
 PKGV = "1.0.0+gitr${GITPKGV}"
 PR = "r0"
 
-ALLOW_EMPTY:${PN} = "1"
+ALLOW_EMPTY:${PN} = True
 
 INSANE_SKIP:${PN} += "already-stripped ldflags build-deps"
 

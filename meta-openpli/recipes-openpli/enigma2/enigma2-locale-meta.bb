@@ -51,4 +51,4 @@ RRECOMMENDS:${PN} = "\
 
 PR = "r2"
 
-ALLOW_EMPTY:${PN} = "1"
+ALLOW_EMPTY:${PN} = True

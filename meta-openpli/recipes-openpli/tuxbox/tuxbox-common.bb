@@ -14,7 +14,7 @@ FILES:${PN} = "${sysconfdir}/tuxbox/* ${prefix}/* ${localstatedir}/*"
 
 RDEPENDS:${PN} = "xz"
 
-do_compile[noexec] = "1"
+do_compile[noexec] = True
 
 do_install() {
 	install -m 0755 -d "${D}${sysconfdir}"

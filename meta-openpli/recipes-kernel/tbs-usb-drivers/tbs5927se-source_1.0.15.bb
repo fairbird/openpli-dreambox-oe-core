@@ -13,10 +13,10 @@ tbs5927se_normalize_sources() {
 	sed -i 's/\r$//' ${S}/frontends/avl62x1.c ${S}/tuners/rda5815.c ${S}/dvb-usb/tbs5927se.c
 }
 
-ALLOW_EMPTY:${PN} = "1"
-do_configure[noexec] = "1"
-do_compile[noexec] = "1"
-do_install[noexec] = "1"
+ALLOW_EMPTY:${PN} = True
+do_configure[noexec] = True
+do_compile[noexec] = True
+do_install[noexec] = True
 
 # Stage only the new bridge/frontend/tuner; keep the receiver DVB core intact.
 SYSROOT_PREPROCESS_FUNCS += "tbs5927se_stage_sources"

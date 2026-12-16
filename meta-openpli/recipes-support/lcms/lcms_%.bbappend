@@ -5,13 +5,13 @@ PR:append = ".4"
 
 PACKAGE_BEFORE_PN:append:class-target = " ${PN}-lib"
 FILES:${PN}-lib = "${libdir}/liblcms2${SOLIBS}"
-ALLOW_EMPTY:${PN}:class-target = "1"
+ALLOW_EMPTY:${PN}:class-target = True
 FILES:${PN}:class-target = ""
 RDEPENDS:${PN}:append:class-target = " ${PN}-lib (= ${EXTENDPKGV}) ${PN}-bin (= ${EXTENDPKGV})"
 
 # Preserve the published Debian-style names after moving the shared library
 # out of the main package, which now keeps the old combined package usable.
-DEBIAN_NOAUTONAME:${PN}:class-target = "1"
+DEBIAN_NOAUTONAME:${PN}:class-target = True
 PKG:${PN}-lib:class-target = "${MLPREFIX}liblcms2-2"
 PKG:${PN}-bin:class-target = "${MLPREFIX}liblcms2-bin"
 PKG:${PN}-dev:class-target = "${MLPREFIX}liblcms2-dev"

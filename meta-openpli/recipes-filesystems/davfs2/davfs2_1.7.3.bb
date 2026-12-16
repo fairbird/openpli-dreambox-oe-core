@@ -38,4 +38,4 @@ do_install:append () {
         rm -rf ${D}/usr/share/davfs2
 }
 
-PACKAGE_NO_LOCALE = "1"
+PACKAGE_NO_LOCALE = True

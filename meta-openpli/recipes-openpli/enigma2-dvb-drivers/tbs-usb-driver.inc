@@ -7,4 +7,4 @@ TBS_USB_BRIDGE ?= ""
 RRECOMMENDS:${PN} = "${TBS_USB_BRIDGE}"
 
 PV = "2.0"
-ALLOW_EMPTY:${PN} = "1"
+ALLOW_EMPTY:${PN} = True

@@ -30,7 +30,7 @@ PACKAGES = " \
     firmware-dvb-demod-si2183 \
 "
 
-ALLOW_EMPTY:${PN} = "1"
+ALLOW_EMPTY:${PN} = True
 RRECOMMENDS:${PN} = " \
     firmware-dvb-usb-tbs5931 \
     firmware-dvb-usb-tbs5927 \

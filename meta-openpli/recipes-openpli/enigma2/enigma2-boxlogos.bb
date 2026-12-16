@@ -4,14 +4,14 @@ HOMEPAGE = "https://github.com/DimitarCC/e2-boxlogos"
 require conf/license/license-gplv2.inc
 PACKAGE_ARCH = "${MACHINE_ARCH}"
 
-ALLOW_EMPTY:${PN} = "1"
+ALLOW_EMPTY:${PN} = True
 
 inherit gitpkgv python3-compileall
 
 PV = "1.0+git"
 PKGV = "1.0+gitr${GITPKGV}"
 
-do_configure[nostamp] = "1"
+do_configure[nostamp] = True
 
 SRC_URI = "git://github.com/DimitarCC/e2-boxlogos.git;protocol=https;branch=main"
 do_install() {

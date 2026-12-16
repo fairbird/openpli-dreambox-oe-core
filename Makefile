@@ -187,7 +187,7 @@ $(TOPDIR)/conf/openpli.conf: $(DEPDIR)/.openpli.conf.$(OPENPLI_CONF_HASH)
 	@test -d $(@D) || mkdir -p $(@D)
 	@echo 'SSTATE_DIR = "$(SSTATE_DIR)"' >> $@
 	@echo 'TMPDIR = "$(TMPDIR)"' >> $@
-	@echo 'BB_GENERATE_MIRROR_TARBALLS = "0"' >> $@
+	@echo 'BB_GENERATE_MIRROR_TARBALLS = False' >> $@
 	@echo 'BBINCLUDELOGS = "yes"' >> $@
 	@echo 'CONF_VERSION = "2"' >> $@
 	@echo 'DISTRO = "openpli"' >> $@

@@ -8,7 +8,7 @@ PV = "${IMAGE_VERSION}"
 PR = "${BUILD_VERSION}"
 SRCREV = "${AUTOREV}"
 
-SSTATE_SKIP_CREATION = "1"
+SSTATE_SKIP_CREATION = True
 
 SRC_URI = "git://github.com/oe-alliance/enigma2-kernel-module.git;protocol=https;branch=master"
 
@@ -202,14 +202,14 @@ do_compile() {
 	oe_runmake -C "${STAGING_KERNEL_BUILDDIR}" M="${S}" modules
 }
 
-do_configure[nostamp] = "1"
+do_configure[nostamp] = True
 do_install[vardepsexclude] += "DATE"
 
 print_md5hash() {
 	printf "checksum=%s\n" $(md5sum "$1" | awk '{print $1}')
 }
 
-do_install[nostamp] = "1"
+do_install[nostamp] = True
 
 do_install() {
 	install -d ${D}${nonarch_base_libdir}/modules/${KERNEL_VERSION}/kernel/drivers/enigma

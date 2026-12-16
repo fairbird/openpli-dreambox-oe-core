@@ -7,7 +7,7 @@ SECTION = "x11/gnome/libs"
 LICENSE = "LGPL-2.0-only"
 LIC_FILES_CHKSUM = "file://COPYING;md5=5f30f0716dfdd0d91eb439ebec522ec2"
 
-PACKAGE_NO_LOCALE = "1"
+PACKAGE_NO_LOCALE = True
 
 DEPENDS = "glib-2.0 glib-2.0-native libxml2 sqlite3 libpsl"
 
@@ -60,7 +60,7 @@ GTKDOC_MESON_OPTION = "gtk_doc"
 # and will therefore become subject to renaming by debian.bbclass. Prevent
 # renaming in order to keep the package name consistent regardless of whether
 # gnome support is enabled or disabled.
-DEBIAN_NOAUTONAME:${PN} = "1"
+DEBIAN_NOAUTONAME:${PN} = True
 
 # glib-networking is needed for SSL, proxies, etc.
 RRECOMMENDS:${PN} = "glib-networking"

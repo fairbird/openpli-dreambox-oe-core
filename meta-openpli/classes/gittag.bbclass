@@ -121,7 +121,7 @@ def get_git_pkgv(d, use_tags):
                     with open(rev_file, "w") as f:
                         f.write("%d\n" % int(commits))
                 else:
-                    commits = "0"
+                    commits = False
             else:
                 with open(rev_file, "r") as f:
                     commits = f.readline(128).strip()

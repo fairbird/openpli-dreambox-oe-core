@@ -5,7 +5,7 @@
 # OSCAM_CONFDIR      : sample config dir in enigma2-plugin-softcams-oscam/
 #                      (defaults to CAMNAME, so variants can share one)
 
-OSCAM_DVBCSA ??= "1"
+OSCAM_DVBCSA ??= True
 OSCAM_CONFDIR ??= "${CAMNAME}"
 
 require softcam.inc

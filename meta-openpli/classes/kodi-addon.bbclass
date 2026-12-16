@@ -9,7 +9,7 @@ DEPENDS += "zip-native \
 inherit cmake pkgconfig gettext gitpkgv
 
 # Keep same-version source updates sortable, independently of the commit hash.
-BB_GIT_SHALLOW = "0"
+BB_GIT_SHALLOW = False
 PKGV = "${PV}${GITPKGV}"
 
 ASNEEDED = ""

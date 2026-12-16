@@ -1,16 +1,16 @@
 DEPENDS:append = " android-tools-native"
 
-do_fetch[noexec] = "1"
-do_unpack[noexec] = "1"
-do_patch[noexec] = "1"
-do_configure[noexec] = "1"
-do_compile[noexec] = "1"
-do_install[noexec] = "1"
-do_package[noexec] = "1"
-do_packagedata[noexec] = "1"
-do_package_write_ipk[noexec] = "1"
-do_package_write_deb[noexec] = "1"
-do_package_write_rpm[noexec] = "1"
+do_fetch[noexec] = True
+do_unpack[noexec] = True
+do_patch[noexec] = True
+do_configure[noexec] = True
+do_compile[noexec] = True
+do_install[noexec] = True
+do_package[noexec] = True
+do_packagedata[noexec] = True
+do_package_write_ipk[noexec] = True
+do_package_write_deb[noexec] = True
+do_package_write_rpm[noexec] = True
 
 inherit deploy kernel-artifact-names
 

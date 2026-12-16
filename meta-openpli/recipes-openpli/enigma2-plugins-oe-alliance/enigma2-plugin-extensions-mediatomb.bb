@@ -8,4 +8,4 @@ PR = "r0"
 
 S = "${UNPACKDIR}"
 
-ALLOW_EMPTY:${PN} = "1"
+ALLOW_EMPTY:${PN} = True

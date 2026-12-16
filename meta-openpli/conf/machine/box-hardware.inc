@@ -45,7 +45,7 @@ HAVE_KEXECMB = "${@bb.utils.contains("MACHINE_FEATURES", "kexecmb", "True", "Fal
 HAVE_CHKROOTMB = "${@bb.utils.contains("MACHINE_FEATURES", "chkrootmb", "True", "False", d)}"
 HAVE_UBIMB = "${@bb.utils.contains("MACHINE_FEATURES", "ubimb", "True", "False", d)}"
 
-RCTYPE ??= "0"
+RCTYPE ??= False
 RCNAME ??= "dmm1"
 RCIDNUM ??= "2"
 

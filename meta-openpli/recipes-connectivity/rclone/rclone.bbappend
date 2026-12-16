@@ -7,10 +7,10 @@ GO_LINKSHARED = ""
 # Reduce go compiled binary file size
 GO_EXTRA_LDFLAGS = "-s"
 GOBUILDFLAGS:remove = "-buildmode=pie"
-export CGO_ENABLED = "0"
+export CGO_ENABLED = False
 
 # Speed up compression time for go compiled binaries
 UPX_ARGS += "--lzma"
 
 # Allow downloads during compile
-do_compile[network] = "1"
+do_compile[network] = True

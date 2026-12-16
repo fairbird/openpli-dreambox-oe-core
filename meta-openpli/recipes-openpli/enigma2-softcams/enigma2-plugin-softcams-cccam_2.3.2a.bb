@@ -12,7 +12,7 @@ S = "${UNPACKDIR}"
 
 require softcam.inc
 
-INHIBIT_PACKAGE_STRIP = "1"
+INHIBIT_PACKAGE_STRIP = True
 
 CONFFILES = "/etc/CCcam.cfg /etc/ppanels/CCcam.xml"
 

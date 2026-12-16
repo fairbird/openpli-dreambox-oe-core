@@ -1,6 +1,6 @@
 require libgsm.inc
 
-PR = "1"
+PR = True
 
 S = "${UNPACKDIR}/gsm-1.0-pl13"
 

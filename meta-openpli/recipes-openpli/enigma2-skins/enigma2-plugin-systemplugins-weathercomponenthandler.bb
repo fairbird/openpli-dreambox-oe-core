@@ -4,4 +4,4 @@ require conf/license/license-gplv2.inc
 
 inherit allarch
 
-ALLOW_EMPTY:${PN} = "1"
+ALLOW_EMPTY:${PN} = True
