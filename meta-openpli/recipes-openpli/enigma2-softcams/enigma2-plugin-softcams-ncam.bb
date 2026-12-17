@@ -11,7 +11,7 @@ PV = "git"
 PKGV = "git${GITPKGV}"
 SRC_URI = "git://github.com/fairbird/NCam.git;protocol=https;branch=master"
 
-DEPENDS = "libusb openssl dmxcsa pcsc-lite"
+DEPENDS = "libusb openssl pcsc-lite"
 RDEPENDS:${PN} += " \
 	dmxcsa \
 	libusb1 \
@@ -21,8 +21,6 @@ RDEPENDS:${PN} += " \
 	enigma2-plugin-softcams-icam-whitelist \
 	enigma2-plugin-softcams-streamrelay-whitelist \
 "
-
-LDFLAGS:prepend = "-ldvbcsa "
 
 S = "${UNPACKDIR}/${BP}"
 B = "${S}"
