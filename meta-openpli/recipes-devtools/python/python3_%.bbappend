@@ -12,6 +12,7 @@ PACKAGECONFIG = "readline gdbm ${@bb.utils.filter('DISTRO_FEATURES', 'lto', d)}"
 inherit python3-dir
 
 FILES:${PN}-src += " \
+    ${libdir}/${PYTHON_DIR}/*.py \
     ${libdir}/${PYTHON_DIR}/*/*.py \
     ${libdir}/${PYTHON_DIR}/*/*/*.py \
     ${libdir}/${PYTHON_DIR}/*/*/*/*.py \
@@ -112,3 +113,35 @@ python(){
     # Python 3.14: _datetime is now a static built-in module
     d.setVar('ALLOW_EMPTY:' + pn + '-datetime', '1')
 }
+
+python move_python_stdlib_bytecode() {
+    import os
+    import shutil
+
+    pkgdest = d.getVar('PKGDEST')
+    pn = d.getVar('PN')
+    pyroot = os.path.join(d.getVar('libdir').lstrip('/'), d.getVar('PYTHON_DIR'))
+    source_root = os.path.join(pkgdest, pn + '-src', pyroot)
+
+    for module in ('html', 'logging'):
+        source_dir = os.path.join(source_root, module)
+        if not os.path.isdir(source_dir):
+            continue
+
+        target_root = os.path.join(pkgdest, pn + '-' + module, pyroot)
+
+        for root, dirs, files in os.walk(source_dir):
+            for filename in files:
+                if not filename.endswith('.pyc'):
+                    continue
+
+                source = os.path.join(root, filename)
+                relative = os.path.relpath(source, source_root)
+                target = os.path.join(target_root, relative)
+
+                os.makedirs(os.path.dirname(target), exist_ok=True)
+                shutil.move(source, target)
+
+}
+
+PACKAGESPLITFUNCS += " move_python_stdlib_bytecode"
