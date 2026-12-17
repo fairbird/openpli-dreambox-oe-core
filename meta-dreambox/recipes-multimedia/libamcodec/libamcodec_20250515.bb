@@ -29,5 +29,5 @@ FILES:${PN}-dev = "${includedir}/amcodec"
 FILES_SOLIBSDEV = ""
 
 INHIBIT_PACKAGE_STRIP = "1"
-INHIBIT_PACKAGE_DEBUG_SPLIT = "1"
+INHIBIT_PACKAGE_DEBUG_SPLIT = True
 INSANE_SKIP:${PN} += "already-stripped dev-so"
