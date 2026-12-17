@@ -2,7 +2,8 @@ FILESEXTRAPATHS:prepend := "${THISDIR}/${PN}:"
 
 # BlueZ ships attach drivers for ST, TI, Atheros, Qualcomm, Intel and Broadcom
 # but none for Realtek, which receivers with a built-in Realtek module need.
-SRC_URI:append = " file://0001-tools-Add-support-for-rtk_h5-type.patch"
+SRC_URI:append = " file://0001-tools-Add-support-for-rtk_h5-type.patch \
+                  file://0003-audio-Fix-build-when-HFP-is-disabled.patch"
 
 # These libreader versions identify Bluetooth audio devices by their AVRCP
 # input name, which must contain the remote Bluetooth address.
@@ -32,6 +33,8 @@ PACKAGECONFIG ?= "\
     tools \
     udev \
 "
+
+PACKAGECONFIG[deprecated] = "--enable-deprecated,--disable-deprecated"
 
 do_install:append() {
     install -d ${D}${sysconfdir}/bluetooth/

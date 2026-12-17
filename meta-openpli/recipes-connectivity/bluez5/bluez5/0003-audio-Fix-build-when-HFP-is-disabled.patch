@@ -1,0 +1,89 @@
+From ac718f6 Mon Sep 17 00:00:00 2001
+Subject: [PATCH] profiles/audio: Fix build errors when HFP is disabled
+
+Guard HFP-only code with HAVE_HFP to allow building BlueZ
+without HFP support.
+
+Upstream-Status: Submitted [https://github.com/bluez/bluez/pull/3054]
+
+---
+ profiles/audio/media.c    | 8 ++++++++
+ profiles/audio/transport.c | 2 ++
+ 2 files changed, 10 insertions(+)
+
+diff --git a/profiles/audio/media.c b/profiles/audio/media.c
+index f1c8906e4..264748f8a 100644
+--- a/profiles/audio/media.c
++++ b/profiles/audio/media.c
+@@ -122,7 +122,9 @@ struct media_endpoint {
+ #endif
+ 	struct bt_bap_pac	*pac;
+ 	struct bt_asha_device	*asha;
++#ifdef HAVE_HFP
+ 	bool			sco;
++#endif
+ 	char			*sender;	/* Endpoint DBus bus id */
+ 	char			*path;		/* Endpoint object path */
+ 	char			*uuid;		/* Endpoint object path */
+@@ -238,10 +240,12 @@ static void media_endpoint_destroy(struct media_endpoint *endpoint)
+ 		endpoint->pac = NULL;
+ 	}
+
++#ifdef HAVE_HFP
+ 	if (endpoint->sco) {
+ 		hfp_hf_sco_remove(endpoint->adapter->btd_adapter, endpoint);
+ 		endpoint->sco = false;
+ 	}
++#endif
+
+ 	g_dbus_remove_watch(btd_get_dbus_connection(), endpoint->watch);
+ 	g_free(endpoint->capabilities);
+@@ -1457,6 +1461,7 @@ static bool endpoint_init_asha(struct media_endpoint *endpoint,
+ 	return true;
+ }
+
++#ifdef HAVE_HFP
+ gboolean hfp_hf_set_configuration(struct media_endpoint *endpoint,
+ 					const char *ep_path,
+ 					media_endpoint_cb_t cb,
+@@ -1529,6 +1534,7 @@ static bool endpoint_init_sco(struct media_endpoint *endpoint,
+
+ 	return hfp_hf_sco_listen(endpoint->adapter->btd_adapter, endpoint);
+ }
++#endif
+
+ static bool endpoint_properties_exists(const char *uuid,
+ 						struct btd_device *dev,
+@@ -1659,10 +1665,12 @@ static bool experimental_asha_supported(struct btd_adapter *adapter)
+ 	return g_dbus_get_flags() & G_DBUS_FLAG_ENABLE_EXPERIMENTAL;
+ }
+
++#ifdef HAVE_HFP
+ static bool experimental_sco_supported(struct btd_adapter *adapter)
+ {
+ 	return g_dbus_get_flags() & G_DBUS_FLAG_ENABLE_EXPERIMENTAL;
+ }
++#endif
+
+ static const struct media_endpoint_init {
+ 	const char *uuid;
+diff --git a/profiles/audio/transport.c b/profiles/audio/transport.c
+index ef6ad1bac..cec144402 100644
+--- a/profiles/audio/transport.c
++++ b/profiles/audio/transport.c
+@@ -1833,6 +1833,7 @@ static const GDBusPropertyTable transport_asha_properties[] = {
+ };
+ #endif /* HAVE_ASHA */
+
++#ifdef HAVE_HFP
+ static const GDBusPropertyTable transport_hfp_properties[] = {
+ 	{ "Device", "o", get_device },
+ 	{ "Endpoint", "o", get_endpoint, NULL, endpoint_exists },
+@@ -1841,6 +1842,7 @@ static const GDBusPropertyTable transport_hfp_properties[] = {
+ 	{ "State", "s", get_state },
+ 	{ }
+ };
++#endif /* HAVE_HFP */
+
+ #ifdef HAVE_A2DP
+ static void transport_a2dp_destroy(void *data)
