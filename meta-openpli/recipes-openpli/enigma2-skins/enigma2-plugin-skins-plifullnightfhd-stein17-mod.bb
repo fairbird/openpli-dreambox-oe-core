@@ -1,4 +1,4 @@
-SUMMARY = "PLi FullNight FHD skin for openATV images"
+SUMMARY = "PLi FullNight FHD skin"
 DESCRIPTION = "Full HD PLi FullNight skin and configuration plugin by stein17."
 HOMEPAGE = "https://github.com/stein17/Skins-for-openATV"
 MAINTAINER = "stein17"
@@ -7,9 +7,6 @@ SECTION = "skins"
 require conf/license/license-gplv2.inc
 
 inherit allarch gitpkgv python3-compileall
-
-COMPATIBLE_MACHINE = "^$"
-COMPATIBLE_MACHINE:openatv = ".*"
 
 SRCREV = "${AUTOREV}"
 PV = "1.0+git"
