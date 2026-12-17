@@ -12,6 +12,7 @@ do_compile:prepend() {
 do_install () {
     mkdir -p ${D}${rustlibdir}
 
-    rm -f ${B}/target/${RUST_TARGET_SYS}/${BUILD_DIR}/deps/*.d
-    cp -r ${B}/target/${RUST_TARGET_SYS}/${BUILD_DIR}/deps/* ${D}${rustlibdir}
+    # Cargo 1.100 stores build-script outputs in build/<crate>/<hash>/out.
+    rm -f ${B}/target/${RUST_TARGET_SYS}/${BUILD_DIR}/build/*/*/out/*.d
+    cp ${B}/target/${RUST_TARGET_SYS}/${BUILD_DIR}/build/*/*/out/* ${D}${rustlibdir}
 }
