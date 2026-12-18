@@ -22,6 +22,7 @@ SSTATE_SKIP_CREATION = True
 PACKAGE_ARCH = "${MACHINEBUILD}"
 PV = "${DISTRO_VERSION}"
 PR[vardepsexclude] = "DATE"
+BUILD_VERSION[vardepsexclude] += "DATE"
 
 PACKAGES = "${PN}"
 
