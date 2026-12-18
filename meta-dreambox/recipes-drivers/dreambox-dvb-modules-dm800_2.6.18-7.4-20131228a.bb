@@ -23,7 +23,7 @@ inherit module
 do_compile() {
 }
 
-INHIBIT_PACKAGE_STRIP = "1"
+INHIBIT_PACKAGE_STRIP = True
 INHIBIT_PACKAGE_DEBUG_SPLIT = True
 
 do_install() {
