@@ -115,33 +115,85 @@ python(){
 }
 
 python move_python_stdlib_bytecode() {
+    import fnmatch
+    import json
     import os
     import shutil
 
     pkgdest = d.getVar('PKGDEST')
     pn = d.getVar('PN')
-    pyroot = os.path.join(d.getVar('libdir').lstrip('/'), d.getVar('PYTHON_DIR'))
-    source_root = os.path.join(pkgdest, pn + '-src', pyroot)
+    source_root = os.path.join(pkgdest, pn + '-src')
 
-    for module in ('html', 'logging'):
-        source_dir = os.path.join(source_root, module)
-        if not os.path.isdir(source_dir):
-            continue
+    if not os.path.isdir(source_root):
+        return
 
-        target_root = os.path.join(pkgdest, pn + '-' + module, pyroot)
+    manifest_path = os.path.join(
+        d.getVar('COREBASE'),
+        'meta/recipes-devtools/python/python3/python3-manifest.json'
+    )
 
-        for root, dirs, files in os.walk(source_dir):
-            for filename in files:
-                if not filename.endswith('.pyc'):
-                    continue
+    with open(manifest_path) as manifest_file:
+        manifest_text = manifest_file.read()
 
-                source = os.path.join(root, filename)
-                relative = os.path.relpath(source, source_root)
-                target = os.path.join(target_root, relative)
+    marker = manifest_text.find('# EOC')
+    if marker < 0:
+        bb.fatal('Invalid Python package manifest')
 
-                os.makedirs(os.path.dirname(target), exist_ok=True)
-                shutil.move(source, target)
+    python_manifest = json.loads(manifest_text[marker + 6:])
 
+    bytecode_files = []
+
+    for root, dirs, files in os.walk(source_root):
+        for filename in files:
+            if not filename.endswith('.pyc'):
+                continue
+
+            source = os.path.join(root, filename)
+            relative = os.path.relpath(source, source_root)
+            parent = os.path.dirname(relative)
+            basename = os.path.basename(relative)
+
+            if os.path.basename(parent) == '__pycache__':
+                source_name = basename.split('.', 1)[0] + '.py'
+                source_relative = os.path.join(
+                    os.path.dirname(parent), source_name
+                )
+            else:
+                source_relative = relative[:-1]
+
+            source_path = '/' + source_relative.replace(os.sep, '/')
+            bytecode_files.append((source, relative, source_path))
+
+    for module, data in python_manifest.items():
+        patterns = [
+            d.expand(value)
+            for value in data.get('files', [])
+        ]
+
+        target_root = os.path.join(pkgdest, pn + '-' + module)
+
+        for source, relative, source_path in bytecode_files:
+            matched = False
+
+            for pattern in patterns:
+                pattern = os.path.normpath(pattern)
+
+                if fnmatch.fnmatchcase(source_path, pattern):
+                    matched = True
+                    break
+
+                if not any(char in pattern for char in '*?['):
+                    if not pattern.endswith('.py'):
+                        if source_path.startswith(pattern.rstrip('/') + '/'):
+                            matched = True
+                            break
+
+            if not matched or not os.path.exists(source):
+                continue
+
+            target = os.path.join(target_root, relative)
+            os.makedirs(os.path.dirname(target), exist_ok=True)
+            shutil.move(source, target)
 }
 
 PACKAGESPLITFUNCS += " move_python_stdlib_bytecode"
