@@ -8,6 +8,8 @@ require conf/license/license-gplv2.inc
 
 inherit autotools-brokensep gitpkgv python3targetconfig python3native python3-compileall
 
+export PYTHON_CPPFLAGS = "-I${PYTHON_INCLUDE_DIR}"
+
 PV = "git"
 PKGV = "git${GITPKGV}"
 PR = "r0"
