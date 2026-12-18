@@ -17,7 +17,7 @@ https://github.com/oe-alliance/oe-alliance-core
 
 
 -Submodules bitbake, openembedded-core and meta-openembedded from master branch,<br>
-&nbsp;with git snapshot of December 16, 2026.<br>
+&nbsp;with git snapshot of December 18, 2026.<br>
 -GCC 16.2.0<br>
 -Glibc 2.44<br>
 -ffmpeg 9.0.3<br>
