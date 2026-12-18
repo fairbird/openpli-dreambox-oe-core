@@ -22,7 +22,7 @@ PR = "r3"
 
 require libretro-core.inc
 
-DEPENDS += "zip-native unzip-native"
+DEPENDS += "zip-native libarchive-native"
 
 LIBRETRO_CORE_FILE = "scummvm_libretro.so"
 LIBRETRO_CORE_PATH = "${S}/backends/platform/libretro/${LIBRETRO_CORE_FILE}"
@@ -52,7 +52,7 @@ do_compile() {
 
 do_install:append() {
     install -d ${D}${datadir}/libretro
-    unzip -q ${B}/libretro-system-data/scummvm.zip \
+    bsdunzip -q ${B}/libretro-system-data/scummvm.zip \
         -d ${D}${datadir}/libretro
 }
 

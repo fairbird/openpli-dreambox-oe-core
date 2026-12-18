@@ -28,7 +28,6 @@ DEPENDS += " \
             ninja-native \
             nasm-native \
             kodi-swig-native \
-            unzip-native \
             nasm-native \
             zip-native \
             \
