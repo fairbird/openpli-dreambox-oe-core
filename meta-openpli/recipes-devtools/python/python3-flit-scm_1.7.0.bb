@@ -16,3 +16,9 @@ SRC_URI[sha256sum] = "961bd6fb24f31bba75333c234145fff88e6de0a90fc0f7e5e7c79deca6
 BBCLASSEXTEND = "native nativesdk"
 
 include python3-package-split.inc
+
+do_configure:prepend() {
+    sed -i \
+        -e 's/flit-core~=3\.5/flit-core>=3.5,<5/g' \
+        ${S}/pyproject.toml
+}
