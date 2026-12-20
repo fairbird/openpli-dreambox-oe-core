@@ -89,6 +89,7 @@ OPTIONAL_PACKAGES += " \
 	python3-future \
 	python3-fuzzywuzzy \
 	python3-beautifulsoup4 \
+	python3-jinja2 \
 	python3-js2py \
 	python3-ujson \
 	python3-lxml \
