@@ -17,8 +17,6 @@ SRCREV = "${AUTOREV}"
 PV = "git"
 PKGV = "${GITPKGVTAG}"
 
-PACKAGE_ARCH = "all"
-
 RDEPENDS:${PN} = "enigma2"
 
 PLUGIN_DIR = "${libdir}/enigma2/python/Plugins/Extensions/KidsSafeBouquets"
