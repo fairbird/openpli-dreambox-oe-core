@@ -28,4 +28,4 @@ do_install() {
 	python3 -m compileall -o2 -b ${D}${prefix} -d /
 }
 
-INSANE_SKIP:${PN} += "already-stripped"
+INSANE_SKIP:${PN} += "already-stripped arch"
