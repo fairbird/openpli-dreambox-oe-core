@@ -102,4 +102,5 @@ python openpli_image_info() {
 }
 
 IMAGE_POSTPROCESS_COMMAND:append = " openpli_image_info"
+openpli_image_info[vardepsexclude] += "DATE"
 do_image_complete[depends] += "zip-native:do_populate_sysroot"
