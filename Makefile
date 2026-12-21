@@ -52,7 +52,7 @@ endif
 export MACHINE MACHINEBUILD
 
 XSUM ?= md5sum
-ONLINECHECK_URL ?= "http://google.com"
+ONLINECHECK_URL ?= "https://github.com"
 ONLINECHECK_TIMEOUT ?= 2
 
 BUILD_DIR = $(CURDIR)/build
@@ -148,7 +148,7 @@ update:
 .PHONY: all image init initialize update usage
 
 BITBAKE_ENV_HASH := $(call hash, \
-	'BITBAKE_ENV_VERSION = "1"' \
+	'BITBAKE_ENV_VERSION = "2"' \
 	'CURDIR = "$(CURDIR)"' \
 	)
 
