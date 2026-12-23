@@ -3,7 +3,7 @@ DESCRIPTION = "Firewall"
 require conf/license/openpli-gplv2.inc
 
 RDEPENDS:${PN} = " \	
-	${@bb.utils.contains_any("MACHINE", "dreamone dreamtwo", "", \
+	${@bb.utils.contains_any("MACHINE", "dms922x", "", \
 	" \
 	iptables \
 	kernel-module-ip-tables \
