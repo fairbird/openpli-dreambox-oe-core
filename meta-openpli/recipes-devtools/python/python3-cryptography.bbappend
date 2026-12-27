@@ -7,7 +7,7 @@ do_install:append() {
 		alias="${bindings}/_rust.abi3t-mipsel-linux-gnu.so"
 
 		if [ -f "$module" ] && [ ! -e "$alias" ]; then
-			ln -s "$(basename "$module")" "$alias"
+			mv "$module" "$alias"
 		fi
 	fi
 }
