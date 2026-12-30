@@ -1,14 +1,11 @@
-DESCRIPTION = "this is dlna/upnp browser using djmount"
+DESCRIPTION = "Browser for DLNA/UPnP media servers"
 require conf/license/license-gplv2.inc
 
-inherit python3-compileall
-
-RDEPENDS:${PN} = "djmount fuse-utils fuse libupnp neon"
-
-inherit gittag
+inherit gittag python3-compileall
 
 S = "${UNPACKDIR}/${BP}/src"
 
+SRCREV = "${AUTOREV}"
 PV = "git"
 PKGV = "V${GITPKGVTAG}"
 
