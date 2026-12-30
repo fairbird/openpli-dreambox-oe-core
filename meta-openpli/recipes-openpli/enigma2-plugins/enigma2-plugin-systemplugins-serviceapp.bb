@@ -10,10 +10,10 @@ RREPLACES:${PN} = "enigma2-plugin-extensions-serviceapp"
 
 SRCREV = "${AUTOREV}"
 SRC_URI = "git://github.com/oe-mirrors/serviceapp.git;branch=openATV;protocol=https"
-inherit autotools gitpkgv python3native pkgconfig gettext python3targetconfig python3-compileall
+inherit autotools gittag python3native pkgconfig gettext python3targetconfig python3-compileall
 
-PV = "0.6+git"
-PKGV = "${PV}${GITPKGV}"
+PV = "git"
+PKGV = "V${GITPKGVTAG}"
 
 PR = "r7"
 
