@@ -12,6 +12,7 @@ SRC_URI += " \
 	file://0009-protect-picon-storage.patch \
 	file://filter.patch \
 	file://timeout.patch \
+	 file://0012-libsolv-ignore-Replaces-of-installed-packages.patch \
 	file://modprobe \
 	"
 
@@ -22,4 +23,4 @@ do_install:prepend() {
 
 SRC_URI:append:class-native = " file://0010-opkg-keep-solver-job-name-stable.patch"
 
-PR = "r14"
+PR = "r16"
