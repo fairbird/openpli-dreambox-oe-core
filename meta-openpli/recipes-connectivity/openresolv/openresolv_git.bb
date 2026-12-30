@@ -9,7 +9,7 @@ inherit allarch gitpkgv
 PV = "3.13.2+git"
 PKGV = "3.13.2+git${GITPKGV}"
 
-SRC_URI = "git://github.com/NetworkConfiguration/openresolv;protocol=https;branch=master \
+SRC_URI = "git://github.com/NetworkConfiguration/openresolv.git;protocol=https;branch=master \
            file://000resolvconf.if-up \
            file://000resolvconf.ppp.ip-down \
            file://000resolvconf.ppp.ip-up \

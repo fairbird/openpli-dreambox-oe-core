@@ -7,7 +7,7 @@ inherit gitpkgv
 PV = "git"
 PKGV = "git${GITPKGV}"
 
-SRC_URI = "git://github.com/oe-alliance/remotes;protocol=https;branch=master"
+SRC_URI = "git://github.com/oe-alliance/remotes.git;protocol=https;branch=master"
 
 FILES:${PN} = "/"
 do_install() {

@@ -12,7 +12,7 @@ RPROVIDES:${PN} += "virtual-gstreamer1.0-dvbmediasink"
 GSTVERSION = "1.0"
 PR = "r3"
 
-SRC_URI = "git://github.com/oe-alliance/gstreamer1.0-plugin-dvbmediasink;branch=8.0-next;protocol=https"
+SRC_URI = "git://github.com/oe-alliance/gstreamer1.0-plugin-dvbmediasink.git;branch=8.0-next;protocol=https"
 
 inherit gitpkgv
 
