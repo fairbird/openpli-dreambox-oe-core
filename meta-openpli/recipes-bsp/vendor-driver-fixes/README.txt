@@ -2,8 +2,11 @@ Build-time vendor driver fixes
 =============================
 
 Enabled only by these recipes:
-  gigablue-platform-util-gb7252pro: dvb_init judder, DVB ACM/gamma/IR repeat, Nexus HLG
-  vuplus-platform-util-vuduo4klite: dvb_init judder, DVB ACM/gamma, Nexus HLG
+  gigablue-platform-util-gb7252pro: dvb_init judder, DVB ACM/gamma/IR repeat/USB tuners, Nexus HLG,
+  Nexus TrueHD passthrough
+  gigablue-platform-util-gb7252 (Quad 4K, UE 4K): Nexus TrueHD passthrough only
+  vuplus-platform-util-vuduo4klite: dvb_init judder, DVB ACM/gamma, Nexus HLG,
+  Nexus TrueHD passthrough
   vuplus-dvb-proxy-vuultimo4k, -vuduo4kse: DVB gamma, DD+ / DTS-HD audio,
   video window at 2160p25, recpump hang (profiles ultimo4k and vuduo4kse)
   vuplus-dvb-proxy-vuduo4k, -vusolo4k, -vuuno4k, -vuuno4kse,
@@ -17,7 +20,8 @@ Python runs on the build host through python3native, never on the receiver.
 Each patcher works on a temporary copy of the last successful output. If it
 rejects an unsupported driver, do_install logs a warning, discards that copy
 and continues with the remaining fixes. The refusal status is 2 for most
-patchers and 3 for Nexus HLG and BCM7444 audio, which use 2 for usage errors.
+patchers and 3 for Nexus HLG, Nexus TrueHD and BCM7444 audio, which use 2 for
+usage errors.
 Missing files, unexpected patcher failures and I/O errors still fail the task.
 The log includes the original and final hashes. No patcher ships in the image.
 
@@ -36,6 +40,9 @@ Supplied patchers and their source references:
     from "pro - lite -patch_dvb_gamma (2).py"
   patch_dvb_ir.py:
     smooth IR key autorepeat (kernel software autorepeat), see its docstring
+  patch_dvb_vtuner.py:
+    USB tuners through /dev/misc/vtunerN (oe-alliance-core issue 1012), see its
+    docstring
   patch_nexus_hlg.py:
     from "patch_nexus_hlg.py", extended for Pro 20261020 as documented below
   patch_dvb_bcm7444_gamma.py:
@@ -43,7 +50,8 @@ Supplied patchers and their source references:
   patch_dvb_video_window.py:
     full size video window at 3840x2160p25, see its docstring and below
   patch_dvb_recpump.py:
-    no more hang when recording filters are closed, see its docstring and below
+    no more hang when recording filters are closed or the video PES recpump is
+    stopped, see its docstring and below
   patch_dvb_bcm7444_audio.py:
     DD+ reconnect, DTS-HD passthrough and audio output timebase for
     Ultimo 4K / Duo 4K SE,
@@ -275,3 +283,62 @@ All fixes before this one / with it:
   vuzero4k:
     f3e1fb68b73472a2b8e6360414ad1cfa37309cdca0544896019bb71a5a2e0827
     b8812adfe97691dd0e5f2fa37b372d4a2470dd24932e00d1d054b050107adb20
+
+Hang on stopping the video PES recpump, all VU+ 4K proxies, on 2026-12-21
+-------------------------------------------------------------------------
+The video PES filter has a recpump and a mutex of its own.  The function that
+stops it closes the recpump with that mutex held, while video_recpump_dataready
+waits for it: enigma2 hangs in NEXUS_Recpump_Close on zapping or on shutdown,
+when a reader keeps the video PID busy (FCC).  The callback also returns in four
+places without letting go of the mutex.  patch_dvb_recpump.py fixes both, in the
+same way as the recording filters above; the stop function has no symbol and is
+found through its calls.  All seven drivers have the same code there, at their
+own offsets.
+
+Hardware test on the Uno 4K with FCC, a reader on the video PID opening and
+closing TS and PES filters every 0.12 s:
+  with the fix above only, a hang after 918 closes, with the stack of the user
+  with the patched driver 8445 closes in 12 runs without a hang or an Oops
+On the Solo 4K of a user the hangs on zapping and on restarting the GUI are gone
+so far.  The other five outputs were only compared with the Uno 4K's code, not
+run.
+
+All fixes before this one / with it:
+  vuultimo4k:
+    6b74a22505548115bdfe95d56874604635caca960d7386276d5513ae7c708e8d
+    b98816ac873adc322b22ad527c1590980877b6c488a883ba10ae9ac6f6a24d35
+  vuduo4kse:
+    7984a4fd8cc53aad96ba26d612240f43b9df242736fc1b06036a9e363daf4a89
+    8c8e6cb207e0df5088ab2016759e1fdd249554ddc61bf76efd87475f4a2100b1
+  vuuno4k:
+    c0ecc161e685a790d701368cd8aaf6b214db4b7a75d900770f548e77a2c046bd
+    01a8231b5d4483d261ccfd0dad8239f82ae87f2f1c56f337a3720d05033f7680
+  vuuno4kse:
+    d00e4c2e1f8704e1877c8596717d4490ae907f324e671ba44b87468f56298833
+    abd2245a11f8390d8db52422c4c7ccabbf52bb3b523dbe01b2015462bc4ae5ef
+  vuduo4k:
+    d96a6f02b2531d5a66203b297c4a0b90aa8182c5775337884a19297336119335
+    bfe49d13b84ac42303fe25e0edb4ba161e95a82e1365ed1504007723dbd80d2b
+  vusolo4k:
+    ff14a747781ffeb58dd12fe5b442047992a9f7267bee1a5a162a1a83669abc34
+    4069c58a82e2fe588c39d95c228eb3fe66891cfcf129a1110c0e097a4e62f322
+  vuzero4k:
+    b8812adfe97691dd0e5f2fa37b372d4a2470dd24932e00d1d054b050107adb20
+    e90adfa22ecd6aa62300a95892532852e2e9509ded4d925cf6db06c2cb9b4042
+
+TrueHD passthrough, Duo 4K Lite, Quad 4K Pro and Quad 4K / UE 4K, on 2026-12-29
+-------------------------------------------------------------------------------
+patch_nexus_truehd.py changes nexus.ko so that the passthrough buffer of nxserver
+goes out as high bit rate audio, and makes that buffer 512 KB: the default of
+128 KB lasts 43 ms, and a Quad 4K Pro had gaps of up to 58 ms between two writes,
+heard as glitches (see its docstring). When it was applied, the package carries
+the empty file truehd_passthrough, and the init script starts nxserver with
+-enablePassthroughAudioPlayback. A driver the patcher refuses gets no file and
+nxserver no option: the player then handles TrueHD as before.
+
+gigablue-platform-util-gb7252 (Quad 4K, UE 4K) gets only this fix (profile
+gb7252). Its nexus.ko has the same code at these places as the Duo 4K Lite.
+
+Hardware test with a separate test player on the Duo 4K Lite or the Quad 4K Pro:
+a sound bar and a TV show Dolby TrueHD and Dolby Atmos. The drivers of the other
+receivers were only checked to have the code that is changed.
