@@ -20,6 +20,7 @@ SRC_URI:append = " \
         file://0016-adaptivedemux-switch-to-new-pads-after-a-not-linked-stream.patch \
         file://0017-mpegpsdemux-avs.patch \
         file://0018-hls-one-time-reference-per-discontinuity-sequence.patch \
+        file://0020-dash-live-start-and-period-changes.patch \
 "
 
 SRC_URI:remove = "file://0001-uvcgadget-Use-g_path_get_basename-instead-of-libc-ba.patch"
