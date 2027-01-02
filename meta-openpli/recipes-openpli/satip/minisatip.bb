@@ -3,7 +3,7 @@ MAINTAINER = "catalinii"
 require conf/license/license-gplv2.inc
 
 HOMEPAGE = "https://minisatip.org/"
-DEPENDS = "libdvbcsa openssl"
+DEPENDS = "libdvbcsa nlohmann-json openssl"
 RDEPENDS:${PN} = "libdvbcsa openssl"
 
 SRC_URI = " \
@@ -16,6 +16,8 @@ PV = "git"
 PKGV = "${GITPKGVTAG}"
 
 inherit gittag cmake
+
+EXTRA_OECMAKE += "-DFETCHCONTENT_TRY_FIND_PACKAGE_MODE=ALWAYS"
 
 INITSCRIPT_NAME = "minisatip"
 
