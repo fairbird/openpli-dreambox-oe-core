@@ -13,7 +13,8 @@ S = "${UNPACKDIR}/${BP}/src"
 SRCREV = "${AUTOREV}"
 PV = "git"
 PKGV = "V${GITPKGVTAG}"
-PR = "r3"
+PR = "r6"
+PR:append:gtxcombo = ".1"
 
 SRC_URI = "git://github.com/oe-alliance-plugins/RetroGaming.git;protocol=https;branch=main \
            file://openatv-retrogaming-launch \
@@ -64,6 +65,11 @@ do_install:append() {
 
     if ${@bb.utils.contains('MACHINE_FEATURES', 'retrogaming-hisi4k', 'true', 'false', d)}; then
         install -m 0755 ${B}/openatv-retrogaming-hisi-display ${D}${bindir}/
+    fi
+
+    # Mesa machines: RetroArch takes the display as DRM master (KMS/GBM)
+    if ${@bb.utils.contains('MACHINE_FEATURES', 'retrogaming-kms', 'true', 'false', d)}; then
+        touch ${D}${datadir}/retrogaming/kms
     fi
 
     if ${@bb.utils.contains('MACHINE_FEATURES', 'retrogaming-highperformance', 'true', 'false', d)}; then
