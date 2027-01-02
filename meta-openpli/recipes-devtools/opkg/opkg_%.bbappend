@@ -12,7 +12,7 @@ SRC_URI += " \
 	file://0009-protect-picon-storage.patch \
 	file://filter.patch \
 	file://timeout.patch \
-	 file://0012-libsolv-ignore-Replaces-of-installed-packages.patch \
+	file://0012-libsolv-ignore-Replaces-of-installed-packages.patch \
 	file://modprobe \
 	"
 
