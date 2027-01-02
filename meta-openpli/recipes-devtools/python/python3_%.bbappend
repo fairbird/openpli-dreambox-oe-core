@@ -9,6 +9,13 @@ SRC_URI:remove = "file://CVE-2026-11940.patch \
 
 PACKAGECONFIG = "readline gdbm ${@bb.utils.filter('DISTRO_FEATURES', 'lto', d)}"
 
+# The distributions build with -Os, which slows down the interpreter considerably. Together with
+# profile guided optimization it needs about a third less time.
+FULL_OPTIMIZATION:class-target = "-O2 ${DEBUG_LEVELFLAG}"
+PACKAGECONFIG:append:class-target = "${@bb.utils.contains('MACHINE_FEATURES', 'qemu-usermode', ' pgo', '', d)}"
+# GCC 16 creates branches out of range with atomic profile counters on MIPS.
+CACHED_CONFIGUREVARS:append:mipsarch = " ax_cv_check_cflags___fprofile_update_atomic=no"
+
 inherit python3-dir
 
 FILES:${PN}-src += " \
