@@ -21,6 +21,7 @@ SRC_URI:append = " \
         file://0017-mpegpsdemux-avs.patch \
         file://0018-hls-one-time-reference-per-discontinuity-sequence.patch \
         file://0020-dash-live-start-and-period-changes.patch \
+        file://0021-tsdemux-dts-in-blu-ray-streams.patch \
 "
 
 SRC_URI:remove = "file://0001-uvcgadget-Use-g_path_get_basename-instead-of-libc-ba.patch"
