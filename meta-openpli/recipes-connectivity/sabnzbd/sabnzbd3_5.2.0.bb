@@ -24,8 +24,8 @@ SRC_URI = "https://github.com/sabnzbd/sabnzbd/releases/download/${PV}/SABnzbd-${
     file://init-functions \
     "
 
-SRC_URI[md5sum] = "c72759d062fad4976687316306b3154f"
-SRC_URI[sha256sum] = "bdf1ed947d810b5ac01a2b43b7f39cd11ca6eb6a93b577244a3c021d018d63e4"
+SRC_URI[md5sum] = "9388670e81ffeaf0ba9ad0e1cff0645c"
+SRC_URI[sha256sum] = "19f52a95ea87730526942d551073142f39982e94e64b15f12e09618a10b1ce10"
 
 S = "${UNPACKDIR}/SABnzbd-${PV}"
 
