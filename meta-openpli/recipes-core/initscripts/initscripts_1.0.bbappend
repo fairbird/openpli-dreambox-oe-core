@@ -1,33 +1,76 @@
-PR .= ".11"
+#!/bin/sh
+### BEGIN INIT INFO
+# Provides:          bootmisc
+# Required-Start:    $local_fs mountvirtfs
+# Required-Stop:     $local_fs
+# Default-Start:     S
+# Default-Stop:      0 6
+# Short-Description: Misc and other.
+### END INIT INFO
 
-FILESEXTRAPATHS:prepend := "${THISDIR}/${P}:"
+. /etc/default/rcS
+#
+# Put a nologin file in /etc to prevent people from logging in before
+# system startup is complete.
+#
+if test "$DELAYLOGIN" = yes
+then
+  echo "System bootup in progress - please wait" > /etc/nologin
+  cp /etc/nologin /etc/nologin.boot
+fi
 
-RDEPENDS:${PN}:append = " util-linux-flock"
-SRC_URI:append = " file://mountnfs-async.sh"
-RRECOMMENDS:${PN} = ""
+#
+# Set pseudo-terminal access permissions.
+#
+if test -c /dev/ttyp0
+then
+	chmod 666 /dev/tty[p-za-e][0-9a-f]
+	chown root:tty /dev/tty[p-za-e][0-9a-f]
+fi
 
-SRC_URI += "file://hotplug.sh \
-            file://mountnfs.sh \
-"
+#
+# Apply /proc settings if defined
+#
+SYSCTL_CONF="/etc/sysctl.conf"
+if [ -f "${SYSCTL_CONF}" ]
+then
+	if [ -x "/sbin/sysctl" ]
+	then
+		/sbin/sysctl -p "${SYSCTL_CONF}"
+	else
+		echo "To have ${SYSCTL_CONF} applied during boot, install package <procps>."
+	fi
+fi
 
-do_install:append() {
-    install -m 0755 ${S}/mountnfs-async.sh ${D}${sysconfdir}/init.d/mountnfs.sh
+#
+# Update /etc/motd.
+#
+if test "$EDITMOTD" != no
+then
+	uname -a > /etc/motd.tmp
+	sed 1d /etc/motd >> /etc/motd.tmp
+	mv /etc/motd.tmp /etc/motd
+fi
 
-    # umountnfs should run before network stops (which is at K40)
-    ln -sf        ../init.d/umountnfs.sh    ${D}${sysconfdir}/rc6.d/K31umountnfs.sh
-    ln -sf        ../init.d/umountnfs.sh    ${D}${sysconfdir}/rc0.d/K31umountnfs.sh
+#
+# This is as good a place as any for a sanity check
+# /tmp should be a symlink to /var/tmp to cut down on the number
+# of mounted ramdisks.
+if test ! -L /tmp && test -d /var/tmp
+then
+	rm -rf /tmp
+	ln -sf /var/tmp/ /tmp
+fi
 
-    install -m 0755    ${S}/hotplug.sh	${D}${sysconfdir}/init.d
-    ln -sf        ../init.d/hotplug.sh      ${D}${sysconfdir}/rcS.d/S06hotplug.sh
+#
+# Update dynamic library cache, but only if ld.so.conf is present
+# and the cache changed: every program started before has it mapped,
+# and with a deleted file in use / can't be made read-only (ofgwrite).
+#
+if [ -e /etc/ld.so.conf ] ; then
+	/sbin/ldconfig -C /tmp/ld.so.cache
+	cmp -s /tmp/ld.so.cache /etc/ld.so.cache || /sbin/ldconfig
+	rm -f /tmp/ld.so.cache
+fi
 
-    perl -i -pe 's:mount -a.+?$:mount -a -t nonfs,nfs4,smbfs,cifs,ncp,ncpfs,coda,ocfs2,gfs,gfs2,ceph -O no_netdev 2>/dev/null:' ${D}${sysconfdir}/init.d/mountall.sh
-
-    # run bootmisc.sh after S37populate-volatile.sh  to fix /tmp issue
-    update-rc.d -f -r ${D} bootmisc.sh remove
-    update-rc.d -r ${D} bootmisc.sh start 55 S .
-}
-
-do_install:append:u53() {
-    ln -sf        ../init.d/networking      ${D}${sysconfdir}/rc3.d/S90networking
-
-}
+: exit 0
